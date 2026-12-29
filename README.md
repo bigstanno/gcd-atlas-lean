@@ -44,7 +44,7 @@ lake build
 lake env lean scripts/CheckAxioms.lean
 ```
 
-The interval certificates are heavy. Expect a long build, and allow at least 16 GB of memory.
+The build is long. Four older finite tables (`Finite0` to `Finite3`) each need more than 20 GB of memory, counting swap. On a smaller machine, add swap and build them one at a time first, for example with `lake build Finite0`.
 
 Two optional Python checks need only the standard library:
 
