@@ -1,0 +1,1029 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=27mm,top=27mm,bottom=27mm,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor,graphicx,fancyhdr}
+\usepackage{hyperref}
+\definecolor{ink}{HTML}{142E43}
+\definecolor{accent}{HTML}{046D71}
+\hypersetup{colorlinks=true,linkcolor=accent,citecolor=accent,urlcolor=accent,
+pdfauthor={GCD Atlas},pdftitle={GCD Atlas I: A crossing law for GCD-weighted triangle sums}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{accent}GCD ATLAS I}
+\fancyhead[R]{\small\color{ink}A crossing law for GCD-weighted triangle sums}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Referee copy \quad 29 December 2026}
+\fancyfoot[R]{\small\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.25pt}
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{5pt plus 1pt}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\newcommand{\NN}{\mathbb N}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\code}[1]{\textcolor{accent}{\texttt{\small #1}}}
+\newcommand{\sect}[2]{\section{\texorpdfstring{\textcolor{ink}{#1}}{#2}}}
+\newcommand{\pair}{\mathcal P_n}
+\newcommand{\floor}[1]{\left\lfloor #1\right\rfloor}
+\newcommand{\term}[1]{\par\smallskip\noindent\textbf{\color{accent}#1.}\enspace}
+\newcommand{\proofs}[1]{\par\smallskip\noindent{\footnotesize\sffamily\color{accent}LEAN\quad #1\par}}
+\newcommand{\At}{A_a(n)}
+\newcommand{\Rr}{\mathcal R}
+\linespread{1.105}
+\begin{document}
+\fontsize{11.2}{13.8}\selectfont
+\thispagestyle{empty}
+\noindent{\color{accent}\sffamily\bfseries GCD ATLAS\hfill REFEREE COPY\quad 29 DEC 2026}
+\par\vspace{6pt}\hrule\vspace{15pt}
+\noindent{\fontsize{24}{28}\selectfont\bfseries\color{ink}GCD Atlas I: A crossing law for\\[2pt]GCD-weighted triangle sums\par}
+\vspace{9pt}
+\noindent{\large\color{accent}A fixed-vertex problem for twice a product of primes\par}
+\vspace{10pt}
+\term{Abstract}
+For an integer $n$, we compare the total weight of triangles incident to $n$
+with the mean obtained by permuting the weights of the opposite edges.
+The edge kernel is $(\gcd(i,j)^2/(ij))^a$. For $n=2pq$ with fixed odd
+prime $p$ and sufficiently large prime $q$, we give an explicit threshold
+for a unique positive level-one crossing. Its location is asymptotic to
+$\log(8pq)/\log p$ with an additive error tending to zero from below.
+We identify the first two corrections and bound the remainder. A finite
+argument gives uniqueness for all primes $q\ge25\,000$ when $p=3$.
+For all primes $3\le p\le q$, the same uniqueness holds if $q\ge1582$ and $2pq\ge500\,000$. In the $p=3$ range a restricted numerator has at least two earlier ties. At $a=1/3$ the
+fraction of the numerator carried by five labels converges from above
+to an explicit constant involving $\zeta(4/3)/\zeta(2)$. We state the
+unresolved finite ranges and give a guide to the Lean proofs.
+\sect{The fixed-vertex statistic}{The fixed-vertex statistic}
+For $n\ge3$, write $\pair=\{(i,j):1\le i,j<n,\ i\ne j\}$ and
+$M=(n-1)(n-2)$. Put $W_{ij}=\gcd(i,j)^2/(ij)$,
+$U_{ij}=W_{ij}^a$ and $V_{ij}=(W_{in}W_{jn})^a$. Every sum in (1)
+is over $\pair$. Define
+\begin{equation}
+ S_n(a)=\sum U_{ij}V_{ij},\qquad
+ D_n(a)=\frac{(\sum U_{ij})(\sum V_{ij})}{M},\qquad
+ \At=\frac{S_n(a)}{D_n(a)} .
+\end{equation}
+A uniform permutation assigns to each incident product $V_{ij}$ an
+opposite weight with mean $\sum U_{ij}/M$. Linearity of expectation
+gives $D_n$. Thus a tie $\At=1$ is equivalent to zero empirical covariance
+of $U$ and $V$ under the uniform distribution on ordered pairs.
+At $a=0$ every weight is one, so we count only positive ties.
+
+For $n=6q$, inspect the labels $q,2q,3q,4q,5q$. Their twenty ordered
+pairs have exactly the same triangle weights as the old labels at $n=6$,
+by cancellation of the common scale. Their contribution is
+\begin{equation}
+ S_6(a)=8\cdot36^{-a}+4\cdot144^{-a}+6\cdot900^{-a}+2\cdot3600^{-a}.
+\end{equation}
+In particular $S_6(1/2)=19/10$. How many ties would we see if we
+retained these twenty terms alone but still used the full denominator?
+
+\newpage
+\sect{Three results}{Three results}
+Throughout, $3\le p\le q$ are primes, $n=2pq$, and $\log$ is natural.
+The case $p=q$ is allowed unless a stronger condition is explicit.
+
+\term{Theorem 1. Location of the crossing}
+Fix $p$ and $\varepsilon>0$. Define
+\begin{align*}
+ b&=\frac{\log(8pq)}{\log p},\qquad
+ B=\max\left\{8,\frac{\log\max\{576p^2,3/(2\varepsilon\log p)\}}{\log(3/2)}\right\},\\
+ Q&=\max\left\{3p,\floor{\frac{4\,999\,999}{2p}}+1,
+               \floor{\frac{p^B}{7p}}+1\right\}.
+\end{align*}
+For every prime $q\ge Q$ there is exactly one positive tie $v$. It satisfies
+$v>B$, $0<b-v<\varepsilon$, $b-v\le18(2/3)^b$ and
+\begin{equation}
+ \left|v-\left(b-\frac{\tfrac23(2/3)^b+\tfrac52(1/2)^b}{\log p}\right)\right|
+ \le\frac{675p^2}{\log p}(4/9)^b .
+\end{equation}
+In particular $v=b+o(1)$ through primes. If a positive $c$ in place of
+$8$ achieves arbitrarily small additive errors at arbitrarily large
+primes, then $c=8$. No uniformity in $p$ is asserted.
+
+\term{Theorem 2. Uniqueness and a restricted comparison}
+In any of the following ranges there is exactly one positive tie $v$.
+The score is greater than one on $(0,v)$, less than one on $(v,\infty)$
+and strictly decreasing on $[v,\infty)$.
+\begin{center}
+\begin{tabular}{ll}
+\toprule
+Prime condition & Sufficient size or prime range\\\midrule
+All eligible primes & $n\le182$ or $n\ge5\,000\,000$\\
+$q\ge1582$ & $n\ge500\,000$\\
+$p=3$ & $q\ge25\,000$\\\bottomrule
+\end{tabular}
+\end{center}
+For $p=3$ and $q\ge25\,000$ we have $v>2$. In this case
+$S_6(a)=D_{6q}(a)$ has a solution in each of $(1/4,99/200)$ and
+$(1,v)$. At both solutions the full score still exceeds one.
+The numerical evaluation $Q(3,0.01)\approx552\,977\,483$ concerns the
+accuracy guarantee in Theorem 1. The much smaller threshold $25\,000$
+already suffices for uniqueness.
+
+\term{Theorem 3. Where the observed weight sits}
+Let $P=S_{2p}(a)/S_n(a)$ be the fraction carried by pairs of multiples
+of $q$. Fix $p$ and $a\ge0$, and let $q$ grow through primes.
+Then $P\to0$ for $a<1/3$ and $P\to1$ for $a>1/3$. At $a=1/3$,
+\[
+   1/36864\le P\le1-1/73728,\qquad S_n(1/3)\le18432 .
+\]
+For $p=3$ we determine the limiting share and show that the excess
+above it has order $n^{-1/3}\log n$. This transition concerns the
+composition of $S_n$. A tie compares $S_n$ with a second moving quantity.
+
+\newpage
+\normalsize
+\sect{What changes under reassignment?}{What changes under reassignment?}
+There are two equivalent expectations in (1). We may permute the old
+vertices uniformly, or permute the list of ordered edge weights
+uniformly. A fixed ordered pair has a uniform image in either model.
+Their means therefore agree. This argument concerns the mean alone.
+For a uniform pair put $\mu=\mathbb E V$. The centered sum is
+\[
+ H=\sum_{\pair}U_{ij}(V_{ij}-\mu)=S_n-D_n .
+\]
+Since $D_n>0$, the sign of $H$ determines the side of level one.
+
+\term{Relation to earlier work}
+Smith's determinant and the later matrix literature
+\cite{smith,beslin,bourque,lind,bhatia} give a starting point for the
+kernel. For example, $\gcd(i,j)^s=\sum_{d\mid i,\ d\mid j}J_s(d)$, where
+$J_s(d)=d^s\prod_{\ell\mid d,\ \ell\ {\rm prime}}(1-\ell^{-s})$.
+For $s>0$ this is a Gram representation after positive diagonal
+normalization. It gives positivity of a quadratic form with diagonal.
+Here $H$ deletes the diagonal and subtracts $M$ times the product of means.
+
+The GCD sums of G\'al and their refinements
+\cite{gal,abs,lr,bhs,bs,bt} study sums of this kernel over sets of
+integers, including extremal choices. If $x_i=W_{in}^a$, then $S_n$
+is a weighted off-diagonal GCD sum with coefficients $x_i x_j$.
+The same integer $n$ sets both the endpoint and the coefficients.
+The divisor methods in \cite{toth,kiuchi,hlt} are especially relevant
+because varying a single $a$ also changes those coefficients.
+
+For a weighted network, different definitions of clustering give
+different questions \cite{barrat,onnela}. At $a=1/3$ our summand is
+exactly the geometric mean of the three base weights, as in motif
+intensity. We count each triangle at $n$ twice, and use the
+reassignment mean as our reference. The distinction matters because
+the share in Theorem 3 has a different denominator.
+
+\term{Scope of the comparison}
+The targeted search covered GCD matrices, power sums, weighted divisor
+averages and weighted triangle statistics. We found no direct deduction
+of the signed crossing theorem with these moving weights in the
+sources examined. We make no claim of priority.
+
+\term{Order of proof}
+We first derive the quantitative law using the large-size case of
+Theorem 2. We then prove the sign comparison on successive exponent
+intervals and identify the unresolved finite set. Finally we keep the
+exponent fixed and determine the distribution of observed mass.
+\proofs{Study03.uniform, aeScoreIff, afJSum, afPositiveIff, auhCopy.}
+
+\newpage
+\sect{Why eight appears}{Why eight appears}
+We prove Theorem 1, taking the large-size sign result in Theorem 2 as
+given for the moment. For $q\ge3p$ define
+\[
+ X=(4p^2)^a S_n,\qquad U=\frac{2^a}{n-2}\sum_{\pair} U_{ij},
+ \qquad V=(2p)^a\sum_{\pair}V_{ij},\qquad F=1-1/n .
+\]
+Substitution in (1) gives $\At=X(n-1)/(UVp^a)$. At a tie,
+\begin{equation}
+ \frac{p^a}{8pq}=\frac{X/8}{U(V/2)}F .
+\end{equation}
+The three normalizations isolate different extremal configurations.
+For $a\ge1$ put $t=(2/3)^a$ and $w=(1/2)^a$. We will use
+\begin{align}
+ 1&\le X/8\le1+288p^2t^2 ,\\
+ |U-1-\tfrac23 t-\tfrac12 w|&\le 8/n+14t^2,\qquad U\ge1+t/2 ,\\
+ 1+2w&\le V/2\le1+2w+576pt^2 .
+\end{align}
+The triplings bound on $U$ here is used for $n\ge5\,000\,000$.
+
+\term{Observed terms}
+The unscaled triangle base is $1/h^2$ where
+\[
+ h=\frac{ijn}{\gcd(i,j)\gcd(i,n)\gcd(j,n)}
+   =\frac{\operatorname{lcm}(i,j,n)}{\gcd(i,j,n)}.
+\]
+Its valuation at a prime is the range of the three label valuations. After dividing by their common gcd, three distinct positive
+divisors of $h$ remain with the image of $n$ largest.
+If $q$ survives this division then $h\ge q\ge3p$. Otherwise the
+labels are multiples of $q$. After reduction the largest label divides
+$2p$ and is at least three. If it is $p$, then $h$ must be a multiple of
+$p$ strictly larger than $p$. If it is $2p$, divisibility already gives
+$h\ge2p$. Thus $h<3p$ forces $h=2p$.
+
+Enumerating the divisors $1,2,p,2p$ in these two cases gives both orders
+of $(q,2q)$, $(q,pq)$, $(2q,pq)$ and $(2q,4q)$. Each contributes one to $X$.
+All other scaled bases are at most $4/9$. Pay one power using
+$S_n(1)\le256$, and bound the remaining powers by $(4/9)^{a-1}$.
+Dividing by eight gives (5). For the moment bound, group labels by
+$d=\gcd(i,n)$ and write $i=dj$, $n=dm$. Then $j<m$ and
+\[
+ W_{in}=\frac1{jm}\le\sqrt{W_{in}},\qquad
+ \sum_{\substack{i<n\\\gcd(i,n)=d}}\sqrt{W_{in}}
+ \le m^{-1/2}\sum_{j=1}^m j^{-1/2}\le2 .
+\]
+At most eight divisors occur. Thus $\sum_{i<n}W_{in}\le16$ and
+$S_n(1)\le16^2$ since the old weights are at most one.
+\proofs{adOrder, auEightScale, auMinimum, zLegHalf, auMass, avsX, auBalance.}
+
+\newpage
+\sect{The two correction terms}{The two correction terms}
+\term{Old edges}
+Write a reduced label ratio as $i/j=x/y$. Its scaled base is $2/(xy)$.
+For product $r=2,3,4$ only $1:r$ and its reverse occur. The count is
+$2\floor{(n-1)/r}$, exactly $n-2$ for $r=2$. Dividing by $n-2$ gives
+the first three terms in (6), with combined rounding error at most $8/n$.
+All other scaled bases are at most $2/5<4/9$.
+The old-edge moment bound of Study 03 gives
+$\sum_{\pair}2W_{ij}\le4(n-1)$, hence the remaining contribution to
+$U$ is at most $4(n-1)(4/9)^{a-1}/(n-2)\le14t^2$. This argument
+controls the growing number of small terms.
+
+\term{Incoming pairs}
+Write $i/n=x/y$ in lowest terms, so $x<y$, $y\mid n$ and the
+unpowered edge is $1/(xy)$. For $xy<3p$ the possible labels are
+$pq,2q,q,4q$, with denominators $2,p,2p,2p$. Thus the smallest
+ordered pair product $2p$ occurs twice, $4p$ occurs four times, and all
+others are at least $6p$. Their scaled bases are at most
+$2p/(6p)=1/3<4/9$. Paying one power as on the previous page
+bounds the remainder in $V/2$ by
+$p\cdot256(4/9)^{a-1}=576pt^2$, giving (7). The coefficient $5/2$ is the sum of $2$ here and $1/2$ from
+quadruplings. The triplings alone supply $2/3$.
+
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+Sum & Leading unpowered base & Ordered multiplicity\\\midrule
+Observed triangles & $1/(4p^2)$ & $8$\\
+Old edges & $1/2$ & $n-2$\\
+Incoming pairs & $1/(2p)$ & $2$\\\bottomrule
+\end{tabular}
+\end{center}
+
+\term{Getting past the explicit threshold}
+At $a=B$ we have $576p^2 t\le1$. Equations (6)--(7) give
+$U\le21/20$ and $V\le21/10$. The two integer floors in $Q$ ensure
+$n\ge5\,000\,000$ and $p^B<7pq$. In particular
+$UVp^B<8(n-1)\le X(n-1)$. Thus $A_B(n)>1$ and Theorem 2 gives $v>B$.
+
+\term{Direction}
+Now evaluate at $a=v$, so $576p^2t<1$. Equation (5) gives
+$X/8<1+t/2\le U$. By (4) we have $v<b$, hence $1/n<4p^{-v}\le4t^2$.
+This direction holds for the uncorrected logarithmic prediction.
+The absolute error bound in (3) allows either sign after correction.
+\proofs{avsLayer, avsOldMass, avsOld, avsLegs, avsV, avsScoreAt, avsSignAt.}
+
+\newpage
+\sect{From a balance to an additive error}{From a balance to an additive error}
+Let $d=(b-v)\log p$ and retain $t,w$ at $v$. Equation (4) becomes
+\[
+ d=\log U+\log(V/2)-\log(X/8)-\log F .
+\]
+For $r\ge0$ one has $r-r^2\le\log(1+r)\le r$. Also
+$0\le-\log F\le2/n$. For the upper bound drop the nonpositive
+observed term. Equations (6)--(7) then give
+\[
+ d-\tfrac23 t-\tfrac52 w \le 10/n+(14+576p)t^2.
+\]
+For the lower bound use $U\ge1$, $U-1\le2t$ by (6),
+$\log(V/2)\ge2w-4w^2$, and $\log(X/8)\le288p^2t^2$.
+Since $1/n\le4t^2$ and $p\ge3$ this yields
+\begin{equation}
+ 0<d\le6t,\qquad
+ \left|d-\tfrac23t-\tfrac52w\right|\le(288p^2+60)t^2 .
+\end{equation}
+The sharper bound follows because $v>8$ implies $w/t=(3/4)^v\le1/8$.
+Using $t<1/(576p^2)$ in (8) gives
+\[
+ \frac d t\le\frac23+\frac5{16}+\frac{288}{576}+
+      \frac{60}{5184}<\frac32 .
+\]
+The choice of $B$ now gives $0<b-v<\varepsilon$.
+
+\term{Changing the evaluation point}
+Since $\log p\ge1/2$, (8) implies $b-v\le12t<1$. For $1/2\le r\le1$,
+$0\le r^v-r^b\le (b-v)r^v$ by the exponential tangent bound.
+The total cost of replacing $v$ by $b$ in the two powers is at most
+$(2/3+5/2)12t^2=38t^2$. As $288p^2+98\le300p^2$ and
+$t^2\le(9/4)(4/9)^b$, this proves (3). Also $12t\le18(2/3)^b$.
+
+\term{Why the constant is forced}
+Replacing $8$ by $c>0$ shifts the prediction by the fixed amount
+$\log(c/8)/\log p$. If nonzero, take a tolerance smaller than half
+its absolute value. Beyond $Q$ the unique root cannot be within
+that tolerance of both predictions. This proves Theorem 1, including
+the assertion about subsequences. The remainder in (3) is of strictly
+smaller order than the second term for fixed $p$, since $4/9<1/2$.
+\proofs{avsLogEstimate, avsAt, avsTransfer, avsAccurate, avsSharp, auLaw, auIdentify.}
+
+\newpage
+\sect{The mechanism of uniqueness}{The mechanism of uniqueness}
+\term{A one-sided argument}
+For fixed $n=2pq$ let $r=(2p)^{-2}$, $f(a)=S_n(a)/r^a$ and
+$g(a)=D_n(a)/r^a$. Every triangle base is at most $r$. Indeed, if
+the larger prime survives reduction of the three labels, the range
+integer $h$ from Section 4 is a multiple of $q$. It cannot equal $q$,
+which has only two divisors. If it does not survive, the same argument
+with the reduced largest label $p$ or $2p$ applies. Thus $f$ is
+nonincreasing. At least the six orders on $\{q,2q,pq\}$ attain $r$,
+so $f\ge6$. The function $g$ is a finite positive sum of exponentials
+of affine functions, hence convex. It tends to infinity since a doubling
+and the incoming pair $pq,2q$ give a base $p>1$ after scaling.
+
+If $g(u)<6$ and $a\ge u$ satisfies $g(a)\ge f(a)$, then $a>u$ and
+the secant slope of $g$ from $u$ to $a$ is positive. All subsequent
+secants from $a$ have at least this slope. Thus $f/g$ decreases strictly
+from any such point onward. Continuity gives a tie, hence exactly one
+on $[u,\infty)$. This argument needs no monotonicity before the tie.
+
+\term{Starting at one half}
+Write $m=n-1$. At $a=1/2$ the old-edge sum is at most
+$4m(1+\log m)$ by expanding the gcd and bounding
+$\sum_{k\le x}k^{-1/2}\le2\sqrt x$. The sum of incoming legs is
+at most $2\sum_{e\mid n}J_1(e)/e\le12$, by grouping the eight
+possible divisors into pairs $d,2d$. For $q\ge1582$,
+\[
+  4(1+\log m)12^2(2p)<6(m-1).
+\]
+In fact $m<2q^2$, $1582^{11}\le2^{117}$ and
+$\log(q/1582)\le q/1582-1$ give $1+\log m\le13q/1250$.
+Hence $g(1/2)<6$. For $n\ge5\,000\,000$, the inequality $n\le2q^2$
+guarantees this prime cutoff. Comparisons at $3/2$ further give
+$v>3/2$ in this large range.
+
+\term{What remains}
+To prove uniqueness on the positive axis it suffices to prove
+$\At>1$ for $0<a\le1/2$. On the next pages we do this first on
+$500\,000\le n\le5\,000\,000$, $q\ge1582$, with a separate comparison
+for $p=3$. We also specify the finite and unbounded ranges using older
+certificates. The hypothesis $q\ge1582$ is retained throughout the new
+cutoff theorem.
+\proofs{zPairDec, zSix, zConvex, zSingle, zEdgeHalf, asHalfLeg, atjHalfPair, atShape.}
+
+\newpage
+\sect{Rows of the divisor expansion}{Rows of the divisor expansion}
+Put $m=n-1$, $s=2a>0$, $J=J_s$ and $\rho_d=J(d)/d^s$. Define
+$B_n=\sum_{e\mid n}J(e)/e$. Expanding the old edge gives
+\[
+ H=\sum_{d\le m}T_d,\qquad T_d=J(d)
+   \sum_{\substack{(i,j)\in\pair\\ d\mid i,\ d\mid j}}
+   (ij)^{-a}(V_{ij}-\mu).
+\]
+Here $d$ need not divide $n$. Call the terms at $d$ a row. Its size
+$r_d=\floor{m/d}$ counts individual labels. Each row contains
+$r_d(r_d-1)$ ordered pairs. Define
+\[
+ Q_r(x)=\left(\sum_{k=1}^r x_k\right)^2-\sum_{k=1}^r x_k^2,\quad
+ X_r=Q_r((k^{-a})_k),\quad
+ Z_{r,g}=Q_r(((\gcd(gk,n)/k)^s)_k).
+\]
+Writing $i=dk$ and $j=dl$, and using
+$\gcd(dk,n)=\gcd(\gcd(d,n)k,n)$ whenever the extra factor
+$d/\gcd(d,n)$ is coprime to $n/\gcd(d,n)$, gives
+\begin{equation}
+ n^{4a}T_d=\rho_d\bigl((n/d)^sZ_{r_d,\gcd(d,n)}
+                         -n^{4a}\mu X_{r_d}\bigr).
+\end{equation}
+The coprimality is automatic by cancellation. Formula (9) retains the
+diagonal deletion exactly. A lower bound results from replacing
+$\gcd(d,n)$ in $Z$ by 1.
+
+\term{How large can a nonpositive row be?}
+On $1/4\le a\le3/8$ the maximum attained $r_d$ with $T_d\le0$
+satisfies $1320\le R_{\max}\le6648$ over all eligible graphs. At
+$p=1321$, $q=1327$, $n=3\,505\,934$, $d=2655$ and $a=3/8$,
+the row has 1320 labels and is strictly negative.
+On $[3/8,2/5]$ the upper bound becomes 12,293.
+
+For the upper bounds write $t=1-2a$, $B_2=(1+2^s)/2$ and
+$w=1.000501\,t/(1-a)^2$. The mixed progression estimate of Section 10
+yields positivity if
+\[
+ (1+3w)(2-2^{-s})+t < (1-w)B_2(n/d)^t .
+\]
+For $n/d\ge L$ and $x=s_0-s\ge0$ use
+$(n/d)^t\ge L^{1-s_0}(1+2x)^4$ and $2^s\ge2^{s_0}(1-0.7x)$.
+The polynomial certificates use $(L,s_0)=(6649,3/4),(12294,4/5)$
+respectively. A negative row alone does not decide the sum.
+\proofs{anExact, anCompare, asdGain, asdShort, asdWideShort, aswWitness, asMaximum.}
+
+\newpage
+\sect{Small exponents and the first fifteen intervals}{Small exponents}
+\term{Cancellation at zero}
+For a uniform pair write $X_0=\log(n^2W_{ij})$ and
+$Y_0=\log(n^4W_{in}W_{jn})$. Both are nonnegative. The sign sought
+is the sign of $\operatorname{Cov}(e^{aX_0},e^{aY_0})$. Put
+$L_a(x)=(e^{ax}-1)/a$. For $0<a\le1/8$ convexity gives
+\[
+ x\le L_a(x)\le (1-8a)x+64a(e^{x/8}-1).
+\]
+In the finite size range, including $n=6q\ge150\,000$ with
+$q\ge25\,000$, the covariance and moment lemmas give
+\[
+ \operatorname{Cov}(X_0,Y_0)>12/5,\quad
+ \mathbb E e^{X_0/8}\le17/10,\quad \mathbb E e^{Y_0/8}\le52/25 .
+\]
+The covariance lemma keeps the parity contribution in the logarithmic
+row sum. The moment bounds use the Jordan convolution below and
+$B_n(1/8)\le63/50$. Write $x=\mathbb E X_0$, $y=\mathbb E Y_0$,
+$u=224/5$, $v=1728/25$. The tangent
+$e^z\ge e^{1/2}(z+1/2)$ and $8e^{-1/2}\le800/164$ give
+$x\le(800/164)(17/10)-4$, $y\le(800/164)(52/25)-4$.
+At the four corners of this rectangle $uy+vx-16xy\le297$,
+hence throughout by separate linearity. For $a\le1/128$,
+\begin{align*}
+ &((1-8a)x+au)((1-8a)y+av)-xy\\
+ &\quad=a(1-8a)(uy+vx-16xy)+a^2(uv-64xy)\\
+ &\quad\le297a+(uv-8\cdot297)a^2\le12/5 .
+\end{align*}
+The expectation of the product of slopes is at least
+$\mathbb E[X_0Y_0]$. Multiplying the remaining positive covariance by
+$a^2$ proves the claim for $0<a\le1/128$.
+
+\term{Beyond the initial interval}
+For every $f\ge0$,
+$\sum_{d\le n,k\le m'}J(d)f(dk)\le\sum_{i\le nm'}i^sf(i)$ by grouping
+equal products. Take $f(i)=i^{-1-s}$. Then
+\[
+ \left(\sum_{d\le n}\rho_d/d\right)
+ \left(\sum_{k\le m'}k^{-1-s}\right)\le1+\log n+\log m'.
+\]
+On $[l,h]\subset[1/128,1/4]$ let $F_0$ bound the first factor and
+$0<z\le500000^{1-2h}$. The first-row estimate with $B_n\ge1$ and
+$\sum_{e\mid n}\rho_e+1-s\le31/5$ suffices if
+\begin{equation}
+ \left(\frac{2(31/5)F_0}{z}+\frac1{49000}\right)(1-l)^4
+ \le (2-4h)l^2 .
+\end{equation}
+The rate bound follows by pairing $e,2e$ in the divisor cover and
+using $2^s\le10/7$. The quadratic factor follows by subtracting
+$(1-2a)^2$ from $(1-a)^4$. Fifteen closed intervals certify (10).
+The last uses $l=6/25$, $h=1/4$, $F_0=49/5$, $z=707$.
+\proofs{avlCov, avlExp, avlNear, avlHarmonic, avlCost, awmBand, awmRate, awmLow.}
+
+\newpage
+\sect{Closing the middle interval}{Closing the middle interval}
+For $1/4\le a\le3/8$, put $t=1-2a$, $R=2-2^{-2a}$ and define
+$L_{d,i}=\mathbf1_{d\mid i}(n\gcd(i,n)/i)^{2a}$.
+We say row $d$ retains $b\in[0,1]$ if
+\[
+  (dt)^2 Q_m(L_d)\ \ge\ b^2(nB_n)^2 .
+\]
+To obtain a lower bound, replace the nonzero entries at $i=dj$ by
+$\widetilde L_{d,dj}=(n\gcd(j,n)/(dj))^{2a}\le L_{d,dj}$.
+For $e\mid n$ use the multiples of $e$ among $j$. Integral comparison
+gives at least $nJ(e)/e-\rho_e n^{2a}d^t$ toward
+$dt\sum_i\widetilde L_{d,i}$. Average the bound over all $e\mid n$ with weight
+$b$ and the bound using only $1,2$ with weight $1-b$. The respective
+rate sums are at most $4R$ and $R$, including when $p=q$ by allowing
+duplicates in the first cover. The leading term $bnB_n$ cancels
+the target. Since $\max_i\widetilde L_{d,i}\le(n/d)^{2a}$, deleting one largest entry for the diagonal costs
+at most $t n^{2a}d^t$. Thus retention follows if
+\begin{equation}
+ (1+3b)R+t\le (1-b)B_2(n/d)^t .
+\end{equation}
+
+\term{Summing the signed rows}
+Choose $w$ with $w^2\ge t^2/[0.999(1-a)^4]$. The observed row is $J(d)n^{-6a}Q_m(L_d)$. In units of
+$(nB_n)^2/(t^2n^{6a})$, row $d$ retaining $b$ contributes at least
+$J(d)(b^2-w^2)/d^2$ to $H$, by bounding the two uncentered sums
+in the subtraction by integrals and using $M\ge0.999n^2$.
+For odd $1\le k\le m$, the remaining unsigned cost uses
+\[
+ \sum_{k<d\le m}\frac{J(d)}{d^2}
+ \le h_k:=0.713\,(k^{-t}-m^{-t})/t .
+\]
+Indeed each even index has rate at most $0.426$ for $a\le2/5$.
+The next odd index has rate at most one and smaller power weight.
+Pair them, then integrate $x^{-1-t}$.
+
+For $k\ge7$ let $w,F_1,G_1,b$ be valid through $k,3,7,1$, respectively, with
+$F_1,G_1\ge w$. For $2a\ge0.7$ the sums of $J(d)/d^2$ over
+$2,3$ and $4,\ldots,7$ exceed or equal $X_1=0.28$, $Y_1=0.14$
+using the primes alone. Otherwise take both bounds zero. It suffices that
+\[
+ b^2+X_1(F_1^2-w^2)+Y_1(G_1^2-w^2)>(1+h_k)w^2 .
+\]
+Eleven rational interval certificates verify this strictly throughout.
+The one adjacent to $a=3/8$ uses $1/4\le t\le14/55$ and $k=65$.
+\proofs{asdMix, awlRow, awlSeven, avtTail, awlScore, awlBand, awlMiddle.}
+
+\newpage
+\sect{The upper interval from three eighths}{The upper interval}
+Suppose $p\ge5$, $q\ge1582$ and $n\ge500\,000$.
+For $3/8\le a\le1/2$, set $C_p=109/5$ if $p<768$, $17$ otherwise.
+We prove the stronger comparison
+\begin{equation}
+ D_n(a)< C_p n^{1-3a}\le S_{2p}(a)< S_n(a).
+\end{equation}
+The final inequality follows from dilation by $q$ and omitted positive terms.
+
+\term{Upper bound on the mean}
+Apply the divisor expansion to the old edge, and bound each progression
+sum of $i^{-a}$ by an integral. The incoming sum uses the same estimate
+after expanding $\gcd(i,n)^{2a}$. Deleting the diagonal can only reduce
+each sum. With $K=\sum_{d<n}J(d)/d^2$ the resulting sufficient test is
+\[
+ B_n^2 K <0.999\, C_p(1-a)^4 n^{3a-1}.
+\]
+At $a=3/8$ retain the Jordan weights. Pairing the tail after 3 gives
+\[
+ K\le1+0.69/4+1.3/9+0.713\cdot4/1.31\le7/2.
+\]
+The divisor cover gives $B_n\le2.18$ and, for $p\ge768$, $B_n\le1.87$.
+Together with $n^{1/8}\ge5.15$ both inequalities suffice. At $a=1/2$
+use $K\le1+\log n$, $B_n\le6$ and the decreasing ratio
+$(1+\log n)/\sqrt n$ on this range. The actual $n^{3a}D_n(a)$ is
+convex in $a$, so the endpoint bounds extend across the interval.
+
+\term{Lower bound on the observed copy}
+Let $y=2p$, $u=y^{1/4}$, $f_i=(\gcd(i,y)/i)^{3/4}$ and
+$e_i=\mathbf1_{2\mid i}f_i$. Put $P=Q_{y-1}(f)+0.68Q_{y-1}(e)$.
+Extract $y^{-6a}$ from each triangle and lower the exponent of the
+remaining factors, all at least one. Even pairs gain a factor at
+least $2^{3/4}>1.68$. Thus $S_y(a)\ge(y^2)^{1-3a}P/u^2$.
+
+For $p=5,7$, finite comparison gives $5.15P\ge21.8u^3$. For $p\ge11$
+put $E=4(0.84u-1)$ and $L=4(u-1)+0.405E+4/5$. Integral lower bounds
+on all labels and the even subsequence give $\sum e_i\ge E$ and
+$\sum f_i\ge L$. Here $2^{-3/4}\le0.595$ and label $p$ alone adds
+$1-p^{-3/4}\ge4/5$. So $P\ge L(L-1)+0.68E(E-1)$.
+We finish this comparison on the next page.
+\proofs{awuHigh, awuLeft, awuRight, attObs, awoEndpoints, awoRows.}
+
+\newpage
+\noindent{\sffamily\color{accent}COMPLETING THE OBSERVED BOUND}\par
+For $2.16\le u\le5.5$ direct polynomial comparison gives
+$5.15P\ge21.8u^3$. For $5.5\le u\le6.26$ it gives $5.5P\ge21.8u^3$.
+In both ranges $y\le1582\le q$, so $y^2\le n$. It suffices to use
+$n^{1/8}P\ge21.8u^3$ since $3a-1\ge1/8$. In the second range
+$n\ge1582y\ge1582(5.5)^4$ supplies the larger root bound.
+For $u\ge6.26$ we have $p\ge768$ and $0.7P\ge17u^2$.
+Now $y^2\le2n$ gives $(y^2/n)^{1-3a}\ge0.7$. This proves (12).
+
+\sect{The five labels and the finite certificates}{The five labels}
+\term{The case $p=3$}
+For $150\,000\le6q\le5\,000\,000$, the small-exponent proof retains
+the sharper rates of the divisors of six in (10), with
+$0<z\le150000^{1-2h}$ and the factor $31/5$ replaced by an upper
+bound for $(\sum_{e\mid n}\rho_e+1-s)/B_n$. The finite middle proof
+runs to $2/5$. Here $B_n=B_6(1+(q^s-1)/q)$, where
+$B_6=(1+2^s)(2+3^s)/6$. Use only $e\mid6$ for the observed rows.
+With $R_6=(2-2^{-s})(2-3^{-s})$, it suffices for retention $b$ that
+\[
+ R_6+t\le(1-b(1+q^{-t}))B_6(n/d)^t .
+\]
+The thirteen certificates compare the retained first row with the
+paired tail, using $b^2>(1+h_k)w^2$. The upper interval
+$[2/5,1/2]$ uses $D_n(a)<24n^{1-3a}\le S_6(a)$ by the two endpoint
+bounds and interpolation. At larger sizes the earlier all-prime
+proof applies. A positive comparison at 1 and $q\le2048\,3^v$ at
+a tie $v\ge1$ give $v>2$.
+
+\term{Two earlier ties}
+At $1/4$, $D_n\ge M n^{-3/2}>20\ge S_6$. At $99/200$, the old
+upper bound gives $D_n<41/50<S_6$. At 1 the copy still exceeds
+$D_n$. At $v$ the omitted terms are strictly positive, hence
+$S_6(v)<D_n(v)$. Continuity gives both claimed open intervals.
+These sign changes do not bound the number of restricted ties above.
+
+\term{The seventeen small graphs}
+The certificates through 114 and those for $130$, $138$, $154$, $170$, $174$ and $182$
+give uniqueness. The initial covariance estimate, the gap equivalence
+and the shape result from 1 supply the strict signs and final decrease.
+\proofs{awoLarge, awoCore, avlLow, avmMiddle, avuUpper, avxContrast, aucUpTo, aeGapIff, zEvery.}
+
+\newpage
+\sect{Exactly what remains open}{Exactly what remains open}
+\term{The range above five million}
+The earlier large-size proof completes Theorem 2. Up to $1/512$
+it uses the same slope argument with the weaker covariance bound
+$1.595$ and moment bounds $41/16,5/2$. From $1/512$ to $1/4$,
+the original first-row certificates cover $5\,000\,000$ to $10^7$
+and a separate unbounded comparison covers $n\ge10^7$. Through
+$3/8$ use the positive rows guaranteed by $n/d\ge6649$ together
+with the original first-row and tail bound. The old copy argument
+runs from $3/8$ to $1/2$, followed by Section 7.
+These imported interval proofs are included in the proof inventory.
+The new finite comparison and the earlier one agree at $5\,000\,000$.
+
+\term{A finite equivalence}
+The assertion of a unique positive tie for every $2pq$ is equivalent
+to $\At>1$ at \emph{every real exponent} in each open interval below
+for the indicated graphs. All rows assume $n>182$, $3\le p\le q$
+and prime $p,q$.
+
+\begin{center}
+\small
+\begin{tabular}{@{}llrr@{}}
+\toprule
+Larger prime & Other conditions & Interval & Graphs\\\midrule
+$q<256$ & All & $(1/1024,1)$ & $1\,414$\\
+$256\le q<1582$ & All & $(1/512,1)$ & $29\,445$\\
+$q\ge1582$ & $p=3,\ q<25\,000$ & $(1/512,9/20)$ & $2\,513$\\
+$q\ge1582$ & $p\ge5,\ n<500\,000$ & $(1/512,1/2)$ & $23\,349$\\
+\midrule
+\multicolumn{3}{@{}l}{Remaining graphs} & $\mathbf{56\,721}$\\\bottomrule
+\end{tabular}
+\end{center}
+
+The forward implication uses the strict signs near zero and the
+existence of a later tie. A nonpositive centered sum in an open gap
+would force an earlier tie by continuity. Conversely the interval
+tests join the initial and final estimates without missing an endpoint.
+At $p=3$ the sharper bound from $9/20$ uses (2).
+
+\term{Counting and scope}
+Of 66,170 previously open $p=3$ cases with $q\ge1582$, the
+specialized proof covers 63,657. Of the subsequent 344,237 graphs,
+the new cutoff removes 287,516. Of those still open, 17,917 meet the
+size bound but have $q<1582$. The first unresolved size is $186$.
+The equivalence, the total 30,859 in the first two rows and the
+$p=3$ census are Lean results. The finer split and grand total
+use independent integer computations. A remaining graph is a proof
+obligation, with no implied counterexample.
+\proofs{atBelow, atShape, awShape, awFixedIff, aucFirst, aucPending, avCoverage, awGlobalIff.}
+
+\newpage
+\sect{A different threshold for the observed mass}{A different threshold}
+To prove Theorem 3, let $C(a)=S_{2p}(a)$ and $P=C(a)/S_n(a)$.
+Dilation gives $C(a)$ exactly, independent of $q$. All three edges
+are at least $n^{-2}$ and $M\ge n^2/2$ for $n\ge6$. Hence
+\[
+ S_n(a)\ge\tfrac12 n^{2-6a}.
+\]
+For $0\le a<1/3$ the right side diverges. This proves $P\to0$.
+
+\term{A bound at equality}
+Write $d=\gcd(i,j)$, $i=dx$ and $j=dy$. Put
+$B_s(n,m)=\sum_{i\le m}(\gcd(i,n)/i)^s$. Group by $\gcd(i,n)$,
+drop the coprimality restriction and use at most eight divisors.
+The bounds for $\sum_{k\le m}k^{-s}$ at the two powers give
+\[
+ B_{2/3}(n,m)\le24m^{1/3},\qquad B_{4/3}(n,m)\le32 .
+\]
+Since $\gcd(dx,n)\mid\gcd(d,n)\gcd(x,n)$, the terms at this exact $d$
+contribute to $S_n(1/3)$ at most
+\[
+ \left(\frac{\gcd(d,n)^2}{dn}\right)^{2/3}
+ B_{2/3}(n,\floor{n/d})^2
+ \le576\left(\frac{\gcd(d,n)}d\right)^{4/3}.
+\]
+Summing gives $S_n(1/3)\le18432$. The dilated copy contributes at
+least $1/2$ by the lower bound applied to $2p$. The complement has
+at least $n^2/4$ ordered pairs, each weighing at least $n^{-2}$.
+Division gives the claimed two-sided bound for $P$.
+
+\term{Above one third}
+Outside the copy, $q$ survives in the reduced largest label.
+The integer $h$ of Section 4 is then a multiple of $q$ with at least
+three divisors, so $h\ge2q$. Extracting the power above $1/3$ gives
+\begin{equation}
+ 0\le S_n(a)-C(a)\le18432(2q)^{-2(a-1/3)}
+ \qquad (a\ge1/3).
+\end{equation}
+For fixed $p$ and fixed $a>1/3$ the right side tends to zero and
+$C(a)>0$, proving $P\to1$. Notice that the estimate controls absolute
+mass. Passing to a relative share when $a$ also varies requires
+control of the copy itself. The proof of Theorem 1 supplied such
+control in a different range.
+
+For $p=3$ exactly five old labels are divisible by $q$. At equality
+neither the copy nor the other labels disappear. We next evaluate
+their limiting proportions.
+\proofs{auBelow, auCritical, auBoundary, auhGap, auAbove, auShare.}
+
+\newpage
+\sect{An exact limiting share for five labels}{The limiting share}
+Fix $p=3$, $a=1/3$ and write $s=2/3$, $N=n^{1/3}$, $C=S_6(1/3)$.
+Separate pairs with two, zero or one labels divisible by $q$, with
+masses $C,O_n,M_n$, respectively. Set
+\[
+ B_\ell=\frac{\ell-1+\ell^s}{\ell},\qquad
+ E_\ell=\frac{B_\ell^2(1-\ell^{-4/3})+1-\ell^{-2/3}}{1-\ell^{-2}},
+ \qquad L=9\frac{\zeta(4/3)}{\zeta(2)}E_2E_3 .
+\]
+As $q$ tends to infinity through primes,
+\begin{equation}
+ O_n\to L,\qquad M_n\to0,\qquad
+ \frac{(C,O_n,M_n)}{S_n(1/3)}\longrightarrow
+ \left(\frac C{C+L},\frac L{C+L},0\right).
+\end{equation}
+
+\term{Ordinary pairs}
+For $q\nmid i$ one has $\gcd(i,n)=\gcd(i,6)$. Set
+\[
+v_{d,i}=\mathbf1_{d\mid i,\ q\nmid i}\gcd(i,6)^s/(Ni^s),\qquad V_d=\sum_{i<n}v_{d,i}.
+\]
+The old-edge expansion gives
+\[
+ O_n=\sum_{d\ge1}J_s(d)\left(V_d^2-\sum_{i<n}v_{d,i}^2\right).
+\]
+For fixed $k\ge1$, $N^{-1}\sum_{k\mid i,\ i<n}i^{-s}\to3/k$
+by integral comparison and is at most $3/k$. Expand the incident gcd
+over $h\mid6$ and set $k=\operatorname{lcm}(d,h)$. Excluding multiples
+of $q$ costs at most $3/q$ in each progression. Consequently
+\[
+ V_d\to U_d=\frac3d A(d),\qquad
+ A(d)=\sum_{h\mid6}J_s(h)\frac d{\operatorname{lcm}(d,h)} .
+\]
+The diagonal is at most $6V_d/N$ and $V_d\le18/d$. Thus
+$324d^{-4/3}$ dominates each summand, and Tannery's theorem gives
+$O_n\to\sum_d J_s(d)U_d^2$.
+
+\term{Evaluating the series}
+For $f(d)=J_s(d)/d^2$, absolute convergence and divisor convolution
+give $\zeta(2)\sum f(d)=\zeta(4/3)$. The local factor of $A(d)$ at
+$\ell=2,3$ is $\ell^s$ if $\ell\mid d$, and $B_\ell$ otherwise.
+The identity $\ell^2 f(\ell d)=(\ell^s-1+\mathbf1_{\ell\mid d})f(d)$
+shows that multiples carry fraction $(\ell^s-1)/(\ell^2-1)$ of the sum.
+This holds with the other prime's factor inserted. Averaging each
+squared factor gives $E_\ell$, proving the stated value of $L$.
+\proofs{avbExpansion, avbSeries, avbFZeta, avbAProduct, avbFactor, avbClosedShares.}
+
+\newpage
+\sect{Which side of the limit?}{Which side of the limit?}
+The convergence in (14) hides an imbalance. With the preceding notation,
+for every prime $q$ we have
+\begin{equation}
+ \frac{6\log n}{\zeta(5/3)N}\le L-O_n
+ \le\frac{4644(1+\log n)+1296}{N},\qquad
+ 0\le M_n\le\frac{30^{5/3}}{N}.
+\end{equation}
+
+\term{Lower bound}
+In the progression with $h=1$ the first unit interval alone gives
+$U_d-V_d\ge2/(Nd^s)$ for $d<n$, while $U_d+V_d\ge3/d$.
+Dropping the nonnegative diagonal correction and tail yields
+\[
+ L-O_n\ge\frac6N\sum_{d<n}\frac{J_s(d)}{d^{5/3}}.
+\]
+Sum the divisor identity against $i^{-5/3}$ for $i<n$. Bounding
+the sum over multiples of $d$ by $\zeta(5/3)d^{-5/3}$ and the harmonic
+sum below by $\log n$ proves the first inequality.
+
+\term{Upper bound}
+The difference between $3/k$ and the normalized progression sum
+is at most $3/(Nk^s)$ by the integral lower bound. Excluding multiples
+of $q$ costs at most $3/\operatorname{lcm}(k,q)\le3/q=18/n$, whether or not $q\mid k$. For $d<n$ summing over $h\mid6$ now
+gives $U_d-V_d\le126/(Nd^s)$. Also $U_d+V_d\le36/d$.
+Each nonzero entry has $i\ge d$, so the diagonal is at most
+$108/(Nd^{5/3})$. Multiplication by $J_s(d)\le d^s$ gives a deficit
+of at most $(126\cdot36+108)/(Nd)$. The remaining series is bounded
+by $\sum_{d\ge n}324d^{-4/3}\le1296/N$.
+
+\term{Mixed terms}
+For $i=kq$, $1\le k\le5$ and $q\nmid j$, the three gcds are bounded
+by $k,kq,6$ respectively. Thus the weight is at most $(30/(nj))^s$.
+Sum over both orders and all five labels, using $\sum_{j<n}j^{-s}\le3N$.
+This proves (15) and completes (14).
+
+\term{Conclusion}
+The ordinary deficit eventually dominates the mixed mass by a logarithmic
+factor. For primes $q\ge5$, use $S_n(1/3)=C+O_n+M_n$ as in
+the share estimate \code{avbuShareRate}. Multiplying $L-O_n-M_n$ by $C/[S_n(1/3)(C+L)]$, which tends
+to a positive constant, gives
+\[
+ \frac{C}{S_n(1/3)}-\frac C{C+L}
+      =\Theta(n^{-1/3}\log n)>0\quad\text{eventually}.
+\]
+Numerically $C\approx3.9379124$, $L\approx79.149169$ and
+$C/(C+L)\approx4.7395002\%$. These decimals illustrate the exact
+formula. The sign is eventual and implies no monotonicity.
+\proofs{avbLogGap, avbuUpper, avbuMixed, avbuApproach, avbuShareRate, avbuScaleLimit.}
+
+\newpage
+\appendix
+\sect{Verification and reproducibility}{Verification and reproducibility}
+\term{Scope of the proofs}
+The paper presents the argument with named imports for the longer
+inequalities and finite certificates. The repository
+\href{https://github.com/bigstanno/gcd-atlas-lean}{bigstanno/gcd-atlas-lean} contains the
+complete tactic proofs. Lean modules below are in \code{lean/} and scripts in \code{scripts/}.
+For the score, \code{lean/CrossingDefs.lean} defines
+\code{rawKernel}, \code{rawObs} and \code{rawScore}. Zero-based
+indices $i,j$ represent the labels $i+1,j+1$. The bridge in
+\code{lean/CrossingSolution.lean} checks the off-diagonal convention, both
+normalizations and the same exponent on each edge.
+
+\begin{center}
+\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Claim & Entry points in \code{lean/}\\\midrule
+Logarithmic law and constant & AULaw, AUConstant, AVSSharp\\
+Small and large graphs & AUCMain, ATMain\\
+Five labels and restricted ties & AVMain, AVRange, AVCoverage\\
+New cutoff and remaining intervals & AWMain, AWCoverage\\
+Divisor obstruction & ASMaximum, ASDWide\\
+Mass transition & AUPhase, AUAbove, AUThird\\
+Limit and error & AVBExact, AVBURate\\\bottomrule
+\end{tabular}
+\end{center}
+
+\term{Independent checks}
+The environment uses Lean 4.37.0 with Mathlib revision
+\code{b19a33db3379}. The allowed axioms are \code{propext},
+\code{Classical.choice} and \code{Quot.sound}. Two additional checkers,
+con-leche in verified mode and \code{nanoda\_bin}, accepted the same
+export of 27 public declarations from 17 modules. This brings the
+running total since batch AL to 1,477, counting the middle subset
+once. The local Lean composition \code{awGlobalIff} and the older
+finite tables are outside this new export.
+
+The AW specification audit checks 23 locked statements and two bridge
+theorems. Of the 23, con-ron compared 19 analytic statements with
+their solutions. Four finite-table statements were excluded from that
+comparison. Con-leche and \code{nanoda\_bin} replayed the solution
+export. All three checks passed. The audit also passed 12 auxiliary
+checks, rejected 20 altered statements and recorded 23 file hashes.
+The separate AW evidence audit rejected 12 corrupted copies.
+These checks do not certify the prose.
+
+\term{Reproduction}
+Build commands are in \code{README.md}. The axioms of every result named
+in a \textsf{LEAN} line are printed by \code{CheckAxioms.lean}. The tables
+in Appendices B and~C are rechecked by \code{CheckTables.py}. The export and audit records described above were made in
+the original project and are not part of the repository.
+\code{AWCensus.py} checks a direct sieve against two
+independent counts. Interval selection is computational, as in the
+broader practice of certified inequalities \cite{hales}. The accepted
+rational endpoints and comparisons are checked inside Lean.
+
+\newpage
+\sect{Rational certificates for the lower interval}{Lower certificates}
+Here are the data for (10). Each entry is exact. Column $z_1$ is
+for the new size floor $N=500\,000$, and column $z_0$ for $N=150\,000$
+when $p=3$. Write $\beta$ for the coefficient $31/5$ in (10).
+Use this coefficient throughout the first case. In the second case use
+$13/5$ on row 1, $3$ on row 2, $19/4$ on rows 3--11 and $33/10$
+on rows 12--15. The latter is the ratio $(22/5)/(4/3)$.
+
+\begin{center}
+\small\renewcommand{\arraystretch}{1.13}
+\begin{tabular}{@{}rrrrrrrrr@{}}
+\toprule
+Row & $l$ & $h$ & $j$ & $k$ & $u$ & $F_0$ & $z_1$ & $z_0$\\\midrule
+1 & 1/128 & 1/96 & 48 & 1 & 985 & 21/10 & 380400 & 117018 \\
+2 & 1/96 & 1/64 & 32 & 1 & 978 & 5/2 & 331800 & 103356 \\
+3 & 1/64 & 1/48 & 24 & 1 & 971 & 14/5 & 289409 & 91289 \\
+4 & 1/48 & 1/32 & 16 & 2 & 957 & 33/10 & 220183 & 71217 \\
+5 & 1/32 & 1/24 & 12 & 2 & 943 & 37/10 & 167515 & 55558 \\
+6 & 1/24 & 1/16 & 8 & 2 & 917 & 9/2 & 96961 & 33812 \\
+7 & 1/16 & 1/12 & 6 & 2 & 890 & 53/10 & 56123 & 20578 \\
+8 & 1/12 & 1/8 & 4 & 3 & 840 & 33/5 & 18803 & 7621 \\
+9 & 1/8 & 1/6 & 3 & 3 & 793 & 39/5 & 6299 & 2823 \\
+10 & 1/6 & 3/16 & 2 & 3 & 707 & 49/5 & 3646 & 1718 \\
+11 & 3/16 & 1/5 & 2 & 3 & 707 & 49/5 & 2626 & 1275 \\
+12 & 1/5 & 2/9 & 2 & 3 & 707 & 49/5 & 1465 & 750 \\
+13 & 2/9 & 7/30 & 2 & 3 & 707 & 49/5 & 1095 & 576 \\
+14 & 7/30 & 6/25 & 2 & 3 & 707 & 49/5 & 919 & 491 \\
+15 & 6/25 & 1/4 & 2 & 3 & 707 & 49/5 & 707 & 387 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\term{How to check a row}
+In the convolution of Section 9 set $m'=2^{jk}$. Check
+$2h\le1/j$ and $2u^j\le1000^j$. Keeping the first term and
+integrating the remainder from 2 to $m'+1$ gives
+\[
+ \sum_{k'=1}^{m'}(k')^{-1-2a}
+ \ge 1+j(u/1000-2^{-k}).
+\]
+Since $\log n\le16$, it suffices to check
+$17+0.7jk\le F_0[1+j(u/1000-2^{-k})]$.
+Writing $1-2h=r/s$ with $r,s>0$, check $z^s\le N^r$ and then
+substitute $z,F_0,\beta$ in (10). Each check uses integers after
+clearing positive denominators. All intervals include their endpoints.
+
+\term{Sensitivity}
+For the general bound the tightest row is 15. The ratio of right to
+left in (10) is about $1.00436$. This is a margin in a sufficient
+inequality. It does not estimate $\At-1$. In the specialized proof
+a single interval $[1/6,1/5]$ failed the original test. Rows 10
+and 11 preserve the split that repairs the certificate.
+\proofs{avlQuarter, avlBand, avlHarmonic, awmBand, awmLow.}
+
+\newpage
+\sect{Middle interval certificates}{Middle certificates}
+The rows give exact rationals for $t=1-2a\in[T,U]$. In both tables
+use $4U/(1+U)^2\le\sqrt{0.999}\,w$ and replace $h_k$ by its upper
+bound $0.713[1/(Tk^T)-1/(U\cdot5000000^U)]$.
+For the first table test (11) at $d=k,1,3,7$ with $w,b,F_1,G_1$
+respectively. Use $R\le2-2^{T-1}$, $B_2\ge(1+2^{1-U})/2$
+and $(n/d)^t\ge(500000/d)^T$. Use both block contributions on
+the first five rows and zero thereafter.
+
+\begin{center}
+\small
+\begin{tabular}{@{}rrrrrrr@{}}
+\toprule
+$T$ & $U$ & $k$ & $w$ & $b$ & $F_1$ & $G_1$\\\midrule
+1/4 & 14/55 & 65 & 0.6473 & 0.8523 & 0.8119 & 0.7748 \\
+14/55 & 6/23 & 67 & 0.6567 & 0.8597 & 0.8202 & 0.7837 \\
+6/23 & 10/37 & 65 & 0.6704 & 0.8693 & 0.8312 & 0.7955 \\
+10/37 & 21/74 & 67 & 0.6891 & 0.8826 & 0.8465 & 0.8122 \\
+21/74 & 3/10 & 73 & 0.7105 & 0.8997 & 0.8666 & 0.8346 \\
+3/10 & 24/77 & 93 & 0.7250 & 0.9176 & 0.8881 & 0.8589 \\
+24/77 & 26/79 & 93 & 0.7456 & 0.9283 & 0.9010 & 0.8738 \\
+26/79 & 28/79 & 93 & 0.7733 & 0.9418 & 0.9179 & 0.8935 \\
+28/79 & 16/41 & 95 & 0.8081 & 0.9571 & 0.9377 & 0.9171 \\
+16/41 & 26/59 & 97 & 0.8497 & 0.9724 & 0.9581 & 0.9423 \\
+26/59 & 1/2 & 115 & 0.8894 & 0.9853 & 0.9764 & 0.9660 \\
+\bottomrule
+\end{tabular}
+\end{center}
+For $p=3$ in Section 12 take $d=k,1$ with $w,b$ respectively.
+Use $R_6$ at $s=1-T$, $B_6$ at $s=1-U$, and the bounds
+$q^{-t}\le25000^{-T}$, $(n/d)^t\ge(150000/d)^T$.
+The Lean certificates round powers outward before checking the
+inequalities. All retention factors are exact decimals. In the first
+table at $d=7$ the first row has only about $0.0052\%$ slack in (11)
+before rounding. Use exact or interval arithmetic.
+\begin{center}
+\small
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+$T$ & $U$ & $k$ & $w$ & $b$\\\midrule
+1/5 & 18/89 & 357 & 0.5600 & 0.7835 \\
+18/89 & 8/39 & 353 & 0.5653 & 0.7880 \\
+8/39 & 19/91 & 351 & 0.5719 & 0.7935 \\
+19/91 & 31/145 & 345 & 0.5808 & 0.8003 \\
+31/145 & 28/127 & 339 & 0.5924 & 0.8093 \\
+28/127 & 17/74 & 327 & 0.6080 & 0.8208 \\
+17/74 & 31/128 & 317 & 0.6282 & 0.8356 \\
+31/128 & 20/77 & 297 & 0.6551 & 0.8539 \\
+20/77 & 29/102 & 277 & 0.6899 & 0.8764 \\
+29/102 & 15/47 & 251 & 0.7340 & 0.9025 \\
+15/47 & 7/19 & 221 & 0.7874 & 0.9308 \\
+7/19 & 17/39 & 193 & 0.8461 & 0.9578 \\
+17/39 & 1/2 & 249 & 0.8894 & 0.9790 \\
+\bottomrule
+\end{tabular}
+\end{center}
+\proofs{awlBand, awlMiddle, avmBand, avmMiddle.}
+
+\newpage
+\phantomsection\pdfbookmark[1]{References}{bibliography}
+\begingroup
+\small
+\begin{thebibliography}{99}
+\setlength{\itemsep}{4pt}
+\bibitem{smith} H. J. S. Smith (1875).
+\href{https://doi.org/10.1112/plms/s1-7.1.208}{On the value of a certain arithmetical determinant}.
+\emph{Proc. London Math. Soc.} s1-7, 208--213.
+\bibitem{beslin} S. Beslin and S. Ligh (1992).
+\href{https://www.mathstat.dal.ca/FQ/Scanned/30-2/beslin.pdf}{GCD-closed sets and the determinants of GCD matrices}.
+\emph{Fibonacci Quarterly} 30.
+\bibitem{bourque} K. Bourque and S. Ligh (1992).
+\href{https://www.sciencedirect.com/science/article/pii/0024379592900429}{On GCD and LCM matrices}.
+\emph{Linear Algebra Appl.} 174.
+\bibitem{lind} P. Lindqvist and K. Seip (1998).
+\href{https://doi.org/10.4064/aa-84-2-149-154}{Note on some greatest common divisor matrices}.
+\emph{Acta Arith.} 84, 149--154.
+\bibitem{bhatia} R. Bhatia and J. A. Dias da Silva (2008).
+\href{https://doi.org/10.1080/00029890.2008.11920562}{Infinite divisibility of GCD matrices}.
+\emph{Amer. Math. Monthly} 115.
+\bibitem{gal} I. S. G\'al (1949).
+A theorem concerning Diophantine approximations.
+\emph{Nieuw Arch. Wiskunde} 23, 13--38.
+\bibitem{abs} C. Aistleitner, I. Berkes and K. Seip (2012).
+\href{https://arxiv.org/abs/1210.0741}{GCD sums from Poisson integrals and systems of dilated functions}.
+arXiv 1210.0741.
+\bibitem{lr} M. Lewko and M. Radziwi\l\l\ (2014).
+\href{https://arxiv.org/abs/1408.2334}{Refinements of G\'al's theorem and applications}.
+arXiv 1408.2334.
+\bibitem{bhs} A. Bondarenko, T. Hilberdink and K. Seip (2015).
+\href{https://arxiv.org/abs/1512.03758}{G\'al-type GCD sums beyond the critical line}.
+arXiv 1512.03758.
+\bibitem{bs} A. Bondarenko and K. Seip (2017).
+\href{https://arxiv.org/abs/1507.05840}{Large GCD sums and extreme values of the Riemann zeta function}.
+\emph{Duke Math. J.} 166.
+\bibitem{bt} R. de la Bret\`eche and G. Tenenbaum (2019).
+\href{https://doi.org/10.1112/plms.12224}{Sommes de G\'al et applications}.
+\emph{Proc. London Math. Soc.} 119.
+\bibitem{toth} L. T\'oth (2010).
+\href{https://cs.uwaterloo.ca/journals/JIS/VOL13/Toth/toth10.pdf}{A survey of gcd-sum functions}.
+\emph{J. Integer Seq.} 13.
+\bibitem{kiuchi} I. Kiuchi and S. Saad Eddin (2018).
+\href{https://arxiv.org/abs/1801.03647}{On sums of weighted averages of gcd-sum functions}.
+arXiv 1801.03647.
+\bibitem{hlt} T. Hilberdink, F. Luca and L. T\'oth (2018).
+\href{https://arxiv.org/abs/1805.10877}{On certain sums concerning the gcd's and lcm's of $k$ positive integers}.
+arXiv 1805.10877.
+\bibitem{barrat} A. Barrat, M. Barth\'elemy, R. Pastor-Satorras and A. Vespignani (2004).
+\href{https://pmc.ncbi.nlm.nih.gov/articles/PMC374315/}{The architecture of complex weighted networks}.
+\emph{PNAS} 101.
+\bibitem{onnela} J.-P. Onnela, J. Saram\"aki, J. Kert\'esz and K. Kaski (2005).
+\href{https://arxiv.org/abs/cond-mat/0408629}{Intensity and coherence of motifs in weighted complex networks}.
+\emph{Phys. Rev. E} 71, 065103.
+\bibitem{hales} A. Solovyev and T. C. Hales (2013).
+\href{https://arxiv.org/abs/1301.1702}{Formal verification of nonlinear inequalities with Taylor interval approximations}.
+arXiv 1301.1702.
+\end{thebibliography}
+\endgroup
+
+\end{document}
