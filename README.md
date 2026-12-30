@@ -2,6 +2,8 @@
 
 Lean 4 proofs and manuscript. [Read the paper (PDF)](manuscript/GCDAtlas.pdf) · [LaTeX source](manuscript/GCDAtlas.tex)
 
+GCD Atlas is unrelated to Meta's ATLAS Lean project ([facebookresearch/atlas-lean](https://github.com/facebookresearch/atlas-lean)).
+
 ## The question
 
 Give each pair of positive integers the weight `W(i,j) = gcd(i,j)² / (ij)`. For an integer `n` and an exponent `a > 0`, let `S_n(a)` be the sum of `(W(i,j) W(i,n) W(j,n))^a` over ordered pairs `i ≠ j` below `n`. Let `D_n(a)` be the mean of that sum when the weights opposite `n` are randomly permuted. The score is `A_a(n) = S_n(a) / D_n(a)`. For which `a` is the score exactly one?
@@ -64,3 +66,7 @@ Four imported files (`Early03`, `Range03`, `HalfEarly`, `HalfRange`) contain aux
 ## Status
 
 This is a referee copy dated 29 December 2026, awaiting human expert review. AI assistance was used in developing the work.
+
+## License
+
+The code in this repository (the Lean sources, the scripts and the build files) is released under the [Apache License 2.0](LICENSE). The license does not cover the paper: no license is granted for the files in `manuscript/`.
