@@ -1,0 +1,58 @@
+{
+  "targets": [
+    "Pairing.Work.Growth.Dichotomy.through13",
+    "Direct4.score4",
+    "Direct5.score5",
+    "Direct8.score8",
+    "Direct9.score9",
+    "Direct11.score11",
+    "Direct13.score13"
+  ],
+  "modules": {
+    "AYOrder.olean": "3ad5cb347b780211ba93966b84350951052814e9056d12b619eb2ccd37124ffd",
+    "AYTables.olean": "e669e209aeae456f15a65e7f21b6d02f02a1e86a614456ecd16fd3b8b629be52",
+    "AYFactors.olean": "8ba7a71321ac02803daaa223db21a7b20c3299ea48268a1a71793d27562544a3",
+    "AYGaps.olean": "8d07aeff84b35bbadf3711634d7781e8e6ed5917a77d6344066a8ab6f1d97b3e",
+    "AYScore.olean": "825b243da37fef3ce59379c8ce5bee3dcf89a8245f980e6c4c6188288b36832e",
+    "AYSeven.olean": "4798a52b88783660f46858aa03932e776aafc8aeb1e1a14b478459ee3abcf5b4",
+    "AYDirect4.olean": "bc5ce5a7f0263d932f8536c614c3423a76d26d6f1b7a7da3b053f760a0a66b72",
+    "AYDirect5.olean": "c23e8ea32a7f9a2f4a4df55295e5d036e2ce17d1fb83f2272e2e41dcb2ffe243",
+    "AYDirect8.olean": "727189a72d55933fc87214a20f54d23e3b7de299c60af89b2677c034ea7c57e6",
+    "AYDirect9.olean": "4f96c5cdf11920442eb7ed233b39bccacb13a7f9e4dd37fc46c7df7b96e3406e",
+    "AYDirect11.olean": "94407b24af553491b410c4a8290b000a8cdfc81a8efeb339cb96c49e0d1e66b8",
+    "AYDirect13.olean": "e35611f67c08e9ee28a92b362e5258f08c2298124328ad88d045c7210c340580",
+    "AYSmall.olean": "c4ed52a3547abb449bdce656d98d66e8d14813f17e94ac40563be7fa36d69ea7"
+  },
+  "sources": {
+    "AYOrder.lean": "2478b3ab6bad3817e5216b731cbdc5c0632ffa54cc462bbd97915a133c2a2081",
+    "AYTables.lean": "760f2c74761473f2cdf9c993356f82d08d8c4dcb8a94ce115e281bf4502cd703",
+    "AYFactors.lean": "61a04353e38c1d109063f015ddbbaad74b49e7ffa7731a3e401f0533c27fc918",
+    "AYGaps.lean": "f1e82286a72099e2cc2df99a6c51769b434f68860de5be7f6614e824d0a65493",
+    "AYScore.lean": "d34dd0b2369d0352c8e6426c8c4749670eb392e36acee6fec4a3c6cbbcd02b27",
+    "AYSeven.lean": "59b55f67b8e50baffd5d0be9947b07d48650a94fcf2bf575b744286375cc86e9",
+    "AYDirect4.lean": "a38074d733c4627f55c5d458f5534c0a630e3d6f5b89a9cb29d4605160f02625",
+    "AYDirect5.lean": "57e121aeefd502eafa96d441af18acb6d7ac0c4ad693e06e7dc787dd5d18c388",
+    "AYDirect8.lean": "919589a059c95bafcba974d3ae89945ceba937cc971d0f08a4e00ec34b3bb0e9",
+    "AYDirect9.lean": "7af203758a8e643ae55fd6a5e1d66cb2c64929d29ff47fdd4c9e0bdd19f82e22",
+    "AYDirect11.lean": "c9804930209c109bbec5d327251e4b5bfc5d9e564a2ab5102c401db64dfe8be3",
+    "AYDirect13.lean": "54f8cd1064731b8a4136d68129b02797d28f8028a40cdb6bc63a09d886bfd83d",
+    "AYSmall.lean": "83302b8de0bf76ca616a0a065d5bf034c50af54aa9e00931ce91f4767f25d5ea"
+  },
+  "bytes": 145438290,
+  "sha256": "1f50a7b1f45b27b62d20e4f6a70b9a0bfdecfe1a5583848a2b6cf68b0caec801",
+  "con-ron": {
+    "output": "con-ron: accepted 19161 declarations (--verified)\n",
+    "exit": 0,
+    "seconds": 2.03
+  },
+  "con-leche": {
+    "output": "con-leche: accepted 19161 declarations (--verified)\n",
+    "exit": 0,
+    "seconds": 2.17
+  },
+  "nanoda_bin": {
+    "output": "",
+    "exit": 0,
+    "seconds": 7.41
+  }
+}

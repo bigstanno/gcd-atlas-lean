@@ -2,6 +2,8 @@
 
 Lean 4 proofs and manuscript. [Read the paper (PDF)](manuscript/GCDAtlas.pdf) · [LaTeX source](manuscript/GCDAtlas.tex)
 
+The repository also holds the second paper, **GCD Atlas II: A high-exponent dichotomy for GCD-weighted triangle sums**: [PDF](manuscript/GCDAtlasII.pdf) · [LaTeX source](manuscript/GCDAtlasII.tex). See [the section below](#gcd-atlas-ii).
+
 GCD Atlas is unrelated to Meta's ATLAS Lean project ([facebookresearch/atlas-lean](https://github.com/facebookresearch/atlas-lean)).
 
 ## The question
@@ -35,6 +37,34 @@ Throughout, `n = 2pq` with primes `3 ≤ p ≤ q`.
 | Finite equivalence | `awGlobalIff` | `AWCoverage.lean` |
 
 `lean/` holds these files and everything they import. The namespaces and short module names, including `PrimeAtlas.Spec`, are the working names from the project in which the proofs were developed.
+
+## GCD Atlas II
+
+The second paper studies the same score `A_a(n)` for every `n ≥ 4` as the exponent `a` grows.
+
+- **Dichotomy.** As `a → ∞`, `A_a(n)` tends to `n − 1` for even `n` and `n − 2` for odd `n` when `n` is *persistent*, and to 0 otherwise. Here `n` is persistent when `4 | n` and `3 ∤ n`, or when `n` is odd and has no prime factor strictly between its least prime factor `ℓ` and `2ℓ`.
+- **Sharp lower bound.** For persistent `n` the limit is at least 3, with equality only at `n = 4, 5`.
+- **Uniform endpoint.** For every persistent `n ≥ 4`, `A_a(n) > 1` for all `a ≥ 2`. For `n = 4, 5, 7, 8, 9, 11, 13` and `n = 21`, `A_a(n) > 1` for all `a > 0`.
+- **A later tie.** When the limit is 0 and `A_1(n) > 1`, the score equals one at some `a > 1`. With Study 03 this covers every non-persistent `n` except `n = 2p` with `p ≥ 11` prime. That step uses Study 03's `native_decide` certificates.
+
+The exact decay rate in the non-persistent case, the twice-a-prime section and the numerical sweeps are paper-only, and the paper labels them so.
+
+| Result | Lean name | Main file |
+|---|---|---|
+| Dichotomy | `Dichotomy.axDichotomy`, `axPersistent`, `axDecay`, `axZeroIff` | `Dichotomy.lean` |
+| Sharp bound | `Dichotomy.axSharp` | `Dichotomy.lean` |
+| Uniform endpoint `a ≥ 2` | `Dichotomy.Two.persistentTwo` | `AYTwo.lean` |
+| All `a > 0`, `n ≤ 13` | `Dichotomy.through13` | `AYSmall.lean` |
+| All `a > 0`, `n = 21` | `AX.all21` | `AXAll.lean` |
+| Later tie | `Dichotomy.axLaterTie` | `Later.lean` |
+
+All names are in the namespace `Pairing.Work.Growth`. `Spec.lean` states the persistence predicate. The paper's Appendix A lists every declaration it cites. To check the axioms after `lake build`:
+
+```sh
+lake env lean scripts/CheckAxiomsII.lean
+```
+
+Every line lists only the three standard axioms, except the last one, `Study03.permutationCriterion`, which also lists `Lean.ofReduceBool` because of its `native_decide` certificates. The files `replay/ReplayLimits.json`, `replay/ReplayTwo.json` and `replay/ReplaySmall.json` record independent replays of these modules by three proof checkers.
 
 ## Build
 

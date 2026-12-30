@@ -1,0 +1,699 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=27mm,top=27mm,bottom=27mm,headheight=14pt]{geometry}
+\usepackage[T1]{fontenc}\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor,fancyhdr}
+\usepackage{hyperref}
+\definecolor{ink}{HTML}{142E43}
+\definecolor{accent}{HTML}{046D71}
+\hypersetup{colorlinks=true,linkcolor=accent,citecolor=accent,urlcolor=accent,
+pdfauthor={GCD Atlas},pdftitle={GCD Atlas II: A high-exponent dichotomy for GCD-weighted triangle sums}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{accent}GCD ATLAS II}
+\fancyhead[R]{\small\color{ink}A high-exponent dichotomy}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Preprint draft \quad 30 December 2026}
+\fancyfoot[R]{\small\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.25pt}
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{5pt plus 1pt}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}{Lemma}
+\newtheorem{conjecture}{Conjecture}
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}
+\newcommand{\code}[1]{\textcolor{accent}{\texttt{\small #1}}}
+\newcommand{\sect}[2]{\section{\texorpdfstring{\textcolor{ink}{#1}}{#2}}}
+\newcommand{\pair}{\mathcal P_n}
+\newcommand{\floor}[1]{\left\lfloor #1\right\rfloor}
+\newcommand{\term}[1]{\par\smallskip\noindent\textbf{\color{accent}#1.}\enspace}
+\newcommand{\proofs}[1]{\par\smallskip\noindent{\footnotesize\sffamily\color{accent}LEAN\quad #1\par}}
+\newcommand{\status}[1]{\par\smallskip\noindent{\footnotesize\sffamily\color{accent}STATUS\quad #1\par}}
+\newcommand{\At}{A_a(n)}
+\newcommand{\Pers}{\mathsf P}
+\linespread{1.105}
+\begin{document}
+\fontsize{11.2}{13.8}\selectfont
+\thispagestyle{empty}
+\noindent{\color{accent}\sffamily\bfseries GCD ATLAS II\hfill PREPRINT DRAFT\quad 30 DEC 2026}
+\par\vspace{6pt}\hrule\vspace{15pt}
+\noindent{\fontsize{24}{28}\selectfont\bfseries\color{ink}A high-exponent dichotomy for\\[2pt]GCD-weighted triangle sums\par}
+\vspace{9pt}
+\noindent{\large\color{accent}Which integers keep their triangles as the exponent grows\par}
+\vspace{10pt}
+\term{Abstract}
+For an integer $n\ge4$ let $\At$ be the normalized triangle score of
+GCD Atlas~I: the weight of triangles at $n$ in the kernel
+$(\gcd(i,j)^2/(ij))^a$, divided by its mean when the opposite edges
+are permuted. We determine $\lim_{a\to\infty}\At$ for every $n\ge4$.
+The limit is $n-1$ when $4\mid n$ and $3\nmid n$, it is $n-2$ when $n$
+is odd and has no prime factor strictly between its least prime factor
+$\ell$ and $2\ell$, and it is $0$ for every other $n$. The positive
+limits are at least $3$, with equality exactly at $n=4$ and $n=5$.
+For every $n$ in the positive-limit class we prove $\At>1$ for all
+$a\ge2$, a threshold independent of $n$. In the zero-limit class any
+exponent with score above one is followed by a later tie. With the
+exponent-one classification of the GCD Atlas archive, this gives a tie
+above $a=1$ for every zero-limit $n$ except twice the primes $p\ge11$.
+We also find the exact exponential rate of decay in each of the three
+zero-limit families, which recovers the leading term
+$\log(8pq)/\log p$ of GCD Atlas~I. The theorems are checked in Lean~4
+with the three standard axioms and replayed by three independent
+kernels. The numerical runs reported here are evidence only.
+
+\sect{The statistic}{The statistic}
+We use the notation of GCD Atlas~I~\cite{gcd1}. For $n\ge3$ write
+$\pair=\{(i,j):1\le i,j<n,\ i\ne j\}$ and $M=(n-1)(n-2)=|\pair|$. Put
+\[
+ W_{ij}=\frac{\gcd(i,j)^2}{ij}=\frac{\gcd(i,j)}{\operatorname{lcm}(i,j)},\qquad v_i=W_{in}=\frac{\gcd(i,n)^2}{in},
+\]
+and, with every sum over $\pair$,
+\begin{equation}\label{eq:score}
+ S_n(a)=\sum (W_{ij}v_iv_j)^a,\quad
+ E_n(a)=\sum W_{ij}^a,\quad
+ L_n(a)=\sum (v_iv_j)^a,\quad
+ \At=\frac{M\,S_n(a)}{E_n(a)\,L_n(a)} .
+\end{equation}
+The quotient $E_nL_n/M$ is the mean of the triangle sum when the
+opposite edge weights are permuted uniformly, so $\At=1$ is a tie
+between the observed triangle weight and its permutation mean.
+
+\term{The triangle weight}
+The weight of the triangle $\{i,j,n\}$ is a classical three-variable
+quantity,
+\begin{equation}\label{eq:tri}
+ W_{ij}W_{in}W_{jn}=\left(\frac{\gcd(i,j,n)}{\operatorname{lcm}(i,j,n)}\right)^{2}.
+\end{equation}
+At a prime $q$ with valuations $\alpha\le\beta\le\gamma$ of the three
+integers, the pairwise gcds contribute $2(2\alpha+\beta)$ to the
+exponent of the numerator and $(ijn)^2$ contributes $2(\alpha+\beta+\gamma)$
+to the denominator, leaving $-2(\gamma-\alpha)$. Sums of functions of the
+$\gcd$ and $\operatorname{lcm}$ of several integers are studied by
+Hilberdink, Luca and T\'oth~\cite{hlt} and in T\'oth's
+survey~\cite{toth}. Here one vertex is fixed and the sum is compared
+with a permutation mean.
+
+\term{Relation to earlier work}
+The kernel $W_{ij}$ is the G\'al kernel at exponent one. Its quadratic
+forms, the GCD sums, were bounded by G\'al~\cite{gal} and studied through
+Poisson integrals and systems of dilated functions by Aistleitner,
+Berkes and Seip~\cite{abs}. GCD matrices go back to Smith~\cite{smith}.
+Those works bound or evaluate sums over all pairs. Our statistic instead
+fixes a vertex $n$ and compares its triangle weight with a permutation
+mean, and the results concern the sign of the difference. We know of no
+earlier occurrence of this statistic and make no claim of priority. The
+large-exponent method is elementary: as $a\to\infty$ only the largest
+weights survive. The new content is the arithmetic classification it
+produces.
+
+At $a=1$ the earlier GCD Atlas development proved in Lean that
+$A_1(n)<1$ exactly when $n=2p$ with $p\ge11$ prime~\cite{study03}.
+GCD Atlas~I located the unique tie for $n=2pq$ with $p$ fixed and $q$
+large. Here we fix $n$ and let $a\to\infty$.
+
+\term{The classes}
+Let $\ell=\ell(n)$ denote the least prime factor of $n$. Define
+\begin{equation}\label{eq:pers}
+ \Pers(n)\iff
+ \bigl(4\mid n\ \text{and}\ 3\nmid n\bigr)\ \text{or}\
+ \bigl(2\nmid n\ \text{and no prime } r\mid n \text{ satisfies } \ell<r<2\ell\bigr).
+\end{equation}
+Its complement among $n\ge4$ is the disjoint union of three families:
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+Family & Condition & Examples\\\midrule
+$\mathrm{C}_1$ & $n\equiv2\pmod 4$ & $6,10,14,18,30$\\
+$\mathrm{C}_2$ & $12\mid n$ & $12,24,36,60$\\
+$\mathrm{C}_3$ & $n$ odd, some prime $r\mid n$ with $\ell<r<2\ell$ & $15,35,105,143$\\\bottomrule
+\end{tabular}
+\end{center}
+For odd $n$ every composite divisor exceeds $\ell^2\ge3\ell$, so in
+\eqref{eq:pers} ``prime $r$'' may be replaced by ``divisor $r$''. Every
+odd prime and odd prime power satisfies $\Pers$, as does every power of
+two from $4$ on. The smallest odd integer with two distinct prime
+factors that satisfies $\Pers$ is $21$.
+
+\sect{Results}{Results}
+\begin{theorem}[High-exponent dichotomy]\label{thm:main}
+For every integer $n\ge4$,
+\[
+ \lim_{a\to+\infty}\At=
+ \begin{cases}
+  n-1 & \text{if } \Pers(n) \text{ and } n \text{ is even},\\
+  n-2 & \text{if } \Pers(n) \text{ and } n \text{ is odd},\\
+  0 & \text{if not } \Pers(n).
+ \end{cases}
+\]
+In particular the limit is zero if and only if $\Pers(n)$ fails.
+\end{theorem}
+\proofs{axDichotomy, axPersistent, axDecay, axZeroIff.}
+
+\begin{theorem}[Sharp lower bound]\label{thm:sharp}
+If $\Pers(n)$ holds then the limit in Theorem~\ref{thm:main} is at
+least $3$. For $n\ge4$ the limit equals $3$ if and only if $n=4$ or $n=5$.
+\end{theorem}
+\proofs{axPersistent, axSharp.}
+
+A limit says nothing about finite exponents. The next theorem gives a
+threshold that does not depend on $n$.
+
+\begin{theorem}[A uniform endpoint]\label{thm:two}
+If $n\ge4$ and $\Pers(n)$ holds, then $\At>1$ for every real $a\ge2$.
+For the persistent integers up to $13$, namely $n=4,5,7,8,9,11,13$, in
+fact $\At>1$ for every real $a>0$.
+\end{theorem}
+\proofs{persistentTwo (contract restated independently as Two.Audit.locked), through13.}
+
+So every tie of a persistent integer lies in $(0,2)$.
+
+\begin{theorem}[A later tie]\label{thm:later}
+Let $n\ge4$ with $\Pers(n)$ false. If $a_0>0$ and $A_{a_0}(n)>1$, then
+there is $a>a_0$ with $A_a(n)=1$.
+\end{theorem}
+\proofs{axLaterTie.}
+
+Theorem~\ref{thm:later} assumes the witness $a_0$; it does not
+assert that one exists. At $a=1$ the exponent-one classification
+supplies a witness for every zero-limit $n$ outside one family.
+
+\begin{corollary}\label{cor:a1}
+Let $n\ge4$ with $\Pers(n)$ false, and suppose $n$ is not $2p$ with
+$p\ge11$ prime. Then $A_a(n)=1$ for some $a>1$.
+\end{corollary}
+\status{Combination of axLaterTie with Study03.permutationCriterion~\cite{study03}, through the bridge \code{Pairing.Board.nStudy03}, which identifies $A_1(n)$ with the Study~03 ratio. The latter depends on two \code{native\_decide} certificates, so this corollary trusts compiler evaluation. The combination is not a separate Lean declaration.}
+
+The excluded integers $2p$, $p\ge11$, lie in $\mathrm{C}_1$ and already
+score below one at $a=1$. Section~\ref{sec:twop} recalls what is known
+below $a=1$.
+
+The last result is a paper argument that is not formalized. It gives
+the rate at which the score vanishes in each zero-limit family.
+
+\begin{proposition}[Leading decay]\label{prop:rate}
+Let $n\ge4$ with $\Pers(n)$ false. Then
+$\At=K(n)\rho(n)^a\bigl(1+O_n(\theta^a)\bigr)$ as $a\to\infty$,
+for some $\theta=\theta(n)<1$, where
+\begin{center}
+\begin{tabular}{llll}
+\toprule
+Family & $\rho(n)$ & $K(n)$ & $\log K/\log(1/\rho)$\\\midrule
+$\mathrm{C}_1$, least odd prime factor $p$ & $1/p$ & $4(n-1)$ & $\log(4(n-1))/\log p$\\
+$\mathrm{C}_2$ & $3/4$ & $n-1$ & $\log(n-1)/\log(4/3)$\\
+$\mathrm{C}_3$, two least primes $\ell<\ell_2$ & $\ell_2/(2\ell)$ & $n-2$ & $\log(n-2)/\log(2\ell/\ell_2)$\\\bottomrule
+\end{tabular}
+\end{center}
+\end{proposition}
+\status{Paper proof in Section~\ref{sec:rate}. Constants confirmed numerically to ten digits for 16 values of $n$ (Table~\ref{tab:rate}).}
+
+For $n=2pq$ the $\mathrm{C}_1$ entry gives
+$\log(4(2pq-1))/\log p=\log(8pq)/\log p+o(1)$ as $q\to\infty$, which is the
+leading term proved in Theorem~1 of GCD Atlas~I. The last column is
+only a heuristic for the tie in general. Section~\ref{sec:rate}
+explains why.
+
+\sect{Two lemmas}{Two lemmas}
+\begin{lemma}[Edges]\label{lem:edge}
+For distinct positive $i,j$, $W_{ij}\le1/2$, with equality if and only if
+$j=2i$ or $i=2j$. Every other pair has $W_{ij}\le1/3$. Among labels
+$1,\dots,n-1$ there are exactly $2\floor{(n-1)/2}$ ordered doubling pairs.
+\end{lemma}
+\begin{proof}
+Write $g=\gcd(i,j)$, $i=gx$, $j=gy$ with $\gcd(x,y)=1$ and $x\ne y$.
+Then $W_{ij}=1/(xy)$. Distinct coprime positive integers have
+$xy\ge2$, with equality only for $\{x,y\}=\{1,2\}$, and otherwise
+$xy\ge3$. The doubling pairs $(i,2i)$ need $2i\le n-1$, giving
+$\floor{(n-1)/2}$ of them, and as many reversed.
+\end{proof}
+\proofs{edgeLe, edgeEq, edgeCount (with the existing $1/3$ bound auoLight).}
+
+\begin{lemma}[Incident weights]\label{lem:inc}
+For $1\le i<n$ put $d=\gcd(i,n)$, $r=n/d$ and $k=i/d$. Then
+$v_i=1/c_i$ with $c_i=kr$, where $r>1$ divides $n$, $1\le k<r$ and
+$\gcd(k,r)=1$. The minimum of $c_i$ is $\ell$, attained only at
+$i_1=n/\ell$. The second smallest value $c^{(2)}$ is attained at
+exactly one label $i_2$, given by
+\begin{center}
+\begin{tabular}{llll}
+\toprule
+Case & $c^{(2)}$ & $i_2$ & $\{i_1,i_2\}$ doubling?\\\midrule
+$4\mid n$, $3\nmid n$ & $4$ & $n/4$ & yes\\
+$12\mid n$ & $3$ & $n/3$ & no\\
+$n\equiv2\pmod4$, least odd prime factor $p$ & $p$ & $n/p$ & no\\
+$n$ odd, no prime factor in $(\ell,2\ell)$ & $2\ell$ & $2n/\ell$ & yes\\
+$n$ odd, least prime factor $\ell_2\in(\ell,2\ell)$ & $\ell_2$ & $n/\ell_2$ & no\\\bottomrule
+\end{tabular}
+\end{center}
+\end{lemma}
+\begin{proof}
+The parametrisation is immediate, and $c_i=kr\ge r\ge\ell$ with
+equality only if $k=1$ and $r=\ell$. The values $c_i$ other than $\ell$
+come from $k=1$ with $r$ a divisor of $n$ larger than $\ell$, or from
+$k\ge2$ with $k$ coprime to $r$.
+
+If $n$ is even then $\ell=2$, and the smallest candidate with $k=1$ is
+the least divisor $r_2>2$ of $n$. A value $kr\le r_2$ with $k\ge2$
+would need a divisor $r$ of $n$ with $2<r\le r_2/2$, or $r=2$ with
+$k<2$; neither exists. So $c^{(2)}=r_2$, attained only at $n/r_2$. This
+gives $r_2=4$, $3$ or $p$ in the first three rows.
+
+If $n$ is odd, $k=2$ is coprime to $\ell$ and gives $2\ell$ at
+$2n/\ell$. The least divisor of $n$ above $\ell$ is either $\ell^2>2\ell$
+or the second prime $\ell_2$, and $\ell_2\ne2\ell$. If $\ell_2>2\ell$ (or
+$n$ is a prime power), $c^{(2)}=2\ell$. The equation $kr=2\ell$ with $r$ an
+odd divisor of $n$ forces $r=\ell$, $k=2$, so the label is unique. If
+$\ell_2<2\ell$ then $c^{(2)}=\ell_2$, and $kr=\ell_2$ forces $r=\ell_2$,
+$k=1$. The doubling column compares $i_2/i_1$ with $2$ or $1/2$.
+\end{proof}
+\proofs{Runner (strongest label and its runner-up via the integer cost $c_i$), Align.}
+
+For the rate of decay we also need the reduced form of \eqref{eq:tri}.
+Write $g=\gcd(i,j,n)$ and $(x,y,z)=(i/g,j/g,n/g)$. Then
+$W_{ij}v_iv_j=h^{-2}$ with $h=\operatorname{lcm}(x,y,z)$, and unordered
+pairs $\{i,j\}$ correspond bijectively to sets $\{x,y,z\}$ of three
+distinct positive integers with $\gcd(x,y,z)=1$, largest element $z$
+and $z\mid n$. Indeed $z=n/g$ is the largest because $i,j<n$, and
+$i=xn/z$, $j=yn/z$ recover the pair.
+
+\sect{Proof of the dichotomy and the sharp bound}{Proof of the dichotomy and the sharp bound}\label{sec:proof1}
+For positive reals $x_1,\dots,x_N$ with maximum $x^*$ attained $N^*$
+times, $\sum_k x_k^a/(x^*)^a\to N^*$ as $a\to\infty$. Apply this to
+the three sums in \eqref{eq:score}.
+
+By Lemma~\ref{lem:edge}, $E_n(a)2^a\to N_E=2\floor{(n-1)/2}$. By
+Lemma~\ref{lem:inc} the largest value of $v_iv_j$ is
+$\lambda=1/(\ell c^{(2)})$. A pair not containing $i_1$ has
+$c_ic_j\ge(c^{(2)})^2>\ell c^{(2)}$, so $\lambda$ is attained exactly by
+the two orders of $\{i_1,i_2\}$ and $L_n(a)\lambda^{-a}\to2$.
+
+Every term of $S_n$ is at most $\lambda/2$, with equality only for a
+pair that maximizes $v_iv_j$ and doubles. If $\Pers(n)$ holds then
+$\{i_1,i_2\}$ doubles by Lemma~\ref{lem:inc}, so
+$S_n(a)(\lambda/2)^{-a}\to2$ and
+\[
+ \At=\frac{M\,S_n(a)(\lambda/2)^{-a}}{E_n(a)2^a\cdot L_n(a)\lambda^{-a}}
+ \longrightarrow\frac{2M}{2N_E}=\frac{(n-1)(n-2)}{2\floor{(n-1)/2}} .
+\]
+For even $n$ the denominator is $n-2$, giving $n-1$; for odd $n$ it is
+$n-1$, giving $n-2$. If $\Pers(n)$ fails, a doubling pair has
+$v_iv_j<\lambda$ and every other pair has $W_{ij}\le1/3$ by
+Lemma~\ref{lem:edge}. Hence $\max W_{ij}v_iv_j\le\theta\lambda/2$ with some
+$\theta<1$, so $S_n(a)\le M(\theta\lambda/2)^a$ and
+$\At\le M^2\theta^a(1+o(1))/(2N_E)\to0$. This proves
+Theorem~\ref{thm:main}.
+
+For Theorem~\ref{thm:sharp}, $n-1\ge3$ for even $n\ge4$ and $n-2\ge3$
+for odd $n\ge5$, with equality only at $4$ and $5$. Both satisfy
+$\Pers$.
+
+\term{How the Lean proof differs}
+The formal proof avoids the uniqueness of $i_2$. It shows instead that
+in the persistent case every maximizing incident pair contains $i_1$
+and doubles, so the multiplicity $c$ of maximizing pairs appears as $2c$
+in both $S_n$ and $L_n$ and cancels. On a fixed finite set each normalized
+power tends to the indicator of attaining the maximum
+(\code{jointLimit}), and no gap uniform in $n$ is needed.
+
+\sect{Proof of the uniform endpoint}{Proof of the uniform endpoint}
+Let $\Pers(n)$ hold, let $\lambda$, $i_1$, $i_2$ and $c_i$ be as in
+Lemma~\ref{lem:inc}, and put $m=n-1$. Normalize the weights by their
+maxima, $\hat W_{ij}=2W_{ij}\le1$ and $\hat V_{ij}=v_iv_j/\lambda\le1$.
+The common factors cancel in \eqref{eq:score}, so
+\[
+ \At=\frac{M\sum(\hat W_{ij}\hat V_{ij})^a}{\sum\hat W_{ij}^a\cdot V},\qquad
+ V=\sum\hat V_{ij}^a .
+\]
+
+\term{Numerator}
+The two orders of $\{i_1,i_2\}$ have $\hat W=\hat V=1$ by
+Lemma~\ref{lem:inc}, so the numerator is at least $2M$.
+
+\term{Old edges}
+For $a\ge1$, $\hat W_{ij}^a\le\hat W_{ij}=2W_{ij}$. The bound
+$\sum_{i\ne j\le m}W_{ij}\le2m$ was proved for the exponent-one
+classification by telescoping a positive potential over coprime
+pairs~\cite{study03}. Hence $\sum\hat W_{ij}^a\le4m$, and
+\[
+ \At\ge\frac{2M}{4mV}=\frac{m-1}{2V},
+\]
+so it suffices to show $V<(n-2)/2$.
+
+\term{Incident pairs}
+In the persistent case $c^{(2)}\le2\ell$, so $\lambda\ge1/(2\ell^2)$.
+With $y_i=2\ell/c_i$ and $Y_i=y_i^2$ this gives
+$\hat V_{ij}\le2\ell^2v_iv_j=y_iy_j/2$. For $a\ge2$ and
+$\hat V_{ij}\le1$ we get $\hat V_{ij}^a\le\hat V_{ij}^2\le Y_iY_j/4$. Since
+$Y_{i_1}=4$, write $\Sigma=\sum_{i\ne i_1}Y_i$. Dropping all diagonal
+terms except $(i_1,i_1)$,
+\[
+ 4V\le\sum_{i\ne j}Y_iY_j\le\Bigl(\sum_iY_i\Bigr)^2-Y_{i_1}^2=(\Sigma+4)^2-16,
+ \qquad V\le2\Sigma+\Sigma^2/4 .
+\]
+So it suffices to prove
+\begin{equation}\label{eq:mass}
+ 8\Sigma+\Sigma^2<2(n-2).
+\end{equation}
+
+\term{The mass $\Sigma$}
+Group the labels by $r=n/\gcd(i,n)$. The values $k=i/\gcd(i,n)$ in one
+group are distinct positive integers and $\sum_{k\ge1}k^{-2}<5/3$, so
+\[
+ \Sigma+4=\sum_i\Bigl(\frac{2\ell}{kr}\Bigr)^2\le\frac53\sum_{r\mid n,\ r>1}\Bigl(\frac{2\ell}{r}\Bigr)^2 .
+\]
+Group the divisors $r>1$ by their least prime factor $q$ and write
+$r=qu$, where $u=1$ or $u\ge q$. The group of $q=\ell$ contributes at most
+$4\cdot5/3=20/3$. For any other prime $q\mid n$, persistence gives
+$q\ge2\ell+1$: for even $n$, $q\ne3$ so $q\ge5$; for odd $n$ no prime
+lies in $(\ell,2\ell)$. The group of $q$ contributes at most
+\[
+ \Bigl(\frac{2\ell}{q}\Bigr)^2\Bigl(1+\frac1{q-1}\Bigr)
+ =\frac{4\ell^2}{q(q-1)}\le\frac{4\ell^2}{(2\ell+1)2\ell}<1 .
+\]
+With $\omega=\omega(n)$ distinct primes this gives
+$\Sigma+4\le\frac53\bigl(\frac{20}3+\omega-1\bigr)$, that is
+$9\Sigma\le49+15\omega$.
+
+\term{Large $n$}
+Let $n\ge128$ and $k=\max(\omega-4,0)$. Every prime factor other than
+$\ell\ge2$ is at least $5$, so $n\ge2\cdot5^{\omega-1}$, and in all cases
+$n\ge128\cdot2^k$. Then $9\Sigma\le109+15k$ and
+\[
+ (9\Sigma)^2+72(9\Sigma)+324\le(109+15k)^2+72(109+15k)+324<162\cdot128\cdot2^k\le162n,
+\]
+where the middle inequality reads $20\,053<20\,736$ at $k=0$, and for
+$k\ge1$ the left side grows by less than a factor $2$ per step. Dividing by $81$
+gives \eqref{eq:mass}.
+
+\term{Small $n$}
+For persistent $14\le n<128$, \eqref{eq:mass} is checked exactly
+(\code{finiteMass}). The largest ratio of the two sides is $0.8054$, at
+$n=17$. For the seven persistent integers below $14$ the sufficient
+condition \eqref{eq:mass} fails, and Lean proves $\At>1$ for all $a>0$
+directly (\code{Direct4.score4}, \dots, \code{Direct13.score13}, joined in
+\code{through13}). This proves Theorem~\ref{thm:two}.
+
+\sect{Proof of the later tie}{Proof of the later tie}
+The map $a\mapsto\At$ is continuous on $(0,\infty)$ for fixed $n$,
+since it is a ratio of finite sums of exponentials with positive
+denominator. If $\Pers(n)$ fails, Theorem~\ref{thm:main} gives $b>a_0$
+with $A_b(n)<1$. The intermediate value theorem on $[a_0,b]$ gives
+$a$ with $A_a(n)=1$, and $a\ne a_0$ because $A_{a_0}(n)>1$.
+
+For Corollary~\ref{cor:a1}, the exponent-one classification states that
+for $n\ge4$, $A_1(n)<1$ if and only if $n=2p$ with $p\ge11$ prime, and
+$A_1(n)>1$ otherwise~\cite{study03}. Take $a_0=1$. As a numerical
+cross-check, we evaluated $A_1(n)$ in 30-digit arithmetic for all $159$
+zero-limit integers $4\le n\le400$. It is below one exactly at
+$22,26,34,38,46,\dots,394$, the integers $2p$ with $11\le p\le197$.
+
+\sect{The rate of decay}{The rate of decay}\label{sec:rate}
+\begin{proof}[Proof of Proposition~\ref{prop:rate}]
+As in Section~\ref{sec:proof1}, $E_n(a)\sim N_E2^{-a}$ and $L_n(a)\sim2\lambda^a$ with
+$\lambda=1/(\ell c^{(2)})$, so it remains to find the largest triangle
+weight $\sigma=h_{\min}^{-2}$ and the number $N_S$ of ordered pairs
+attaining it. Then $K=MN_S/(2N_E)$ and $\rho=2\sigma/\lambda$. By the
+reduced form of \eqref{eq:tri} we need the least $h$ with three distinct
+divisors $x<y<z$ such that $\gcd(x,y,z)=1$, $\operatorname{lcm}(x,y,z)=h$ and
+$z\mid n$.
+
+\emph{$\mathrm{C}_2$.} An integer with three divisors is at least $4$,
+and $h=4$ gives only $\{1,2,4\}$, admissible since $4\mid n$. So
+$\sigma=1/16$, $N_S=2$, $\lambda=1/6$, $N_E=n-2$, hence $\rho=3/4$ and
+$K=n-1$.
+
+\emph{$\mathrm{C}_1$.} Let $p$ be the least odd prime factor. A
+divisor $z\ge3$ of $n$ below $2p$ is an odd prime in $[p,2p)$, because
+$4\nmid n$ and composite odd divisors exceed $p^2$. If $h<2p$ then
+$z\mid h<2z$ forces $h=z$, a prime, with only two divisors. So
+$h\ge2p$. At $h=2p$ all four $3$-subsets of $\{1,2,p,2p\}$ have gcd $1$
+and lcm $2p$, and their largest elements $p,2p$ divide $n$. Hence
+$\sigma=1/(4p^2)$, $N_S=8$, while $\lambda=1/(2p)$ and $N_E=n-2$. This gives
+$\rho=1/p$ and $K=8M/(2(n-2))=4(n-1)$.
+
+\emph{$\mathrm{C}_3$.} Every divisor $z\ge3$ of $n$ below $2\ell$ is
+prime, so as before $h\ge2\ell$. At $h=2\ell$ the odd element $z$ must
+be $\ell$, and only $\{1,2,\ell\}$ qualifies. Hence $\sigma=1/(4\ell^2)$,
+$N_S=2$, $\lambda=1/(\ell\ell_2)$ and $N_E=n-1$, so $\rho=\ell_2/(2\ell)$ and
+$K=n-2$.
+
+In each case the relative error is a finite sum of powers of ratios
+below one, which gives $O_n(\theta^a)$.
+\end{proof}
+
+The same count in the persistent classes gives $\sigma=\lambda/2$
+($h=4$ for $4\mid n$, $h=2\ell$ for odd $n$), which recovers
+Theorem~\ref{thm:main}.
+
+\begin{table}[h]
+\centering\small
+\caption{$A_a(n)\rho(n)^{-a}$ in 60-digit arithmetic against $K(n)$.}\label{tab:rate}
+\begin{tabular}{rlrrrr}
+\toprule
+$n$ & family & $K(n)$ & $a=60$ & $a=120$ & $a=240$\\\midrule
+6 & $\mathrm{C}_1$ & 20 & 20.000000 & 20.000000 & 20.000000\\
+30 & $\mathrm{C}_1$ & 116 & 116.00000 & 116.00000 & 116.00000\\
+90 & $\mathrm{C}_1$ & 356 & 356.00000 & 356.00000 & 356.00000\\
+12 & $\mathrm{C}_2$ & 11 & 10.999999 & 11.000000 & 11.000000\\
+60 & $\mathrm{C}_2$ & 59 & 58.999998 & 59.000000 & 59.000000\\
+15 & $\mathrm{C}_3$ & 13 & 12.999769 & 13.000000 & 13.000000\\
+105 & $\mathrm{C}_3$ & 103 & 102.99817 & 103.00000 & 103.00000\\
+1001 & $\mathrm{C}_3$ & 999 & 998.95517 & 998.99999 & 999.00000\\\bottomrule
+\end{tabular}
+\end{table}
+The same agreement holds at $n=10,14,18,42,24,36,35,143$.
+
+\term{Crossing scales are a heuristic}
+Equating $K\rho^a$ with one suggests a tie near
+$\log K/\log(1/\rho)$. For a fixed $n$ the proposition says nothing about
+where the tie lies. Along a growing family the correction terms may
+matter at the tie itself, and their size depends on the family.
+Table~\ref{tab:cross} compares the heuristic with actual ties. For
+$n=2pq$ with $p$ fixed GCD Atlas~I proves $v=\log(8pq)/\log p+o(1)$
+with two explicit corrections. In $\mathrm{C}_3$ the correction need
+not be $O(1/n)$.
+
+\begin{remark}[A third prime]\label{rem:third}
+Let $n=7\cdot11\cdot13\cdot q$ with $q>21$ prime, and
+$b=\log n/\log(14/11)$. Then for all large $q$, $\At<1$ whenever
+$|a-b|\le1/n$. So no tie satisfies $v=b+O(1/n)$ on this family.
+\end{remark}
+\begin{proof}
+Here $\ell=7$ and $\ell_2=11$. In the reduced triangle form, $h<21$
+needs $z\in\{7,11,13\}$, since every other divisor $z\ge3$ of $n$ is at
+least $21$. Then $z\mid h<2z$ forces $h=z$, impossible, unless $z=7$
+and $h=14$, which gives only $\{1,2,7\}$. Each $h$ has at most $h^3$
+reduced triples, so for $a\ge3$
+\[
+ S_n(a)\le2\cdot14^{-2a}\Bigl(1+\textstyle\sum_{h\ge21}h^{3}(14/h)^{2a}\Bigr)
+ \le2\cdot14^{-2a}\bigl(1+C(4/9)^a\bigr)
+\]
+with $C$ independent of $q$. Keep only the $N_E=n-1$ doubling terms in
+$E_n$, and both orders of $(n/7,n/11)$ and $(n/7,n/13)$ in $L_n$. Then
+\[
+ \At\le(n-2)\Bigl(\frac{11}{14}\Bigr)^a\frac{1+C(4/9)^a}{1+(11/13)^a}.
+\]
+For $|a-b|\le1/n$ the first two factors give $1+O(1/n)$ and
+$(4/9)^a=o(1/n)$, while $(11/13)^a\asymp n^{-\gamma}$ with
+$\gamma=\log(13/11)/\log(14/11)\approx0.6927<1$.
+\end{proof}
+
+\begin{table}[h]
+\centering\small
+\caption{Positive ties found by a scan of $a\in[0.05,200]$ in steps of
+$0.05$ and bisection, with 30 digits. Each $n$ shows exactly one tie on the grid.
+Numerical evidence.}\label{tab:cross}
+\begin{tabular}{rlrr|rlrr}
+\toprule
+$n$ & family & tie & $\log K/\log(1/\rho)$ & $n$ & family & tie & $\log K/\log(1/\rho)$\\\midrule
+6 & $\mathrm{C}_1$ & 1.6088 & 2.7268 & 12 & $\mathrm{C}_2$ & 7.8833 & 8.3352\\
+10 & $\mathrm{C}_1$ & 1.0205 & 2.2266 & 36 & $\mathrm{C}_2$ & 12.2398 & 12.3586\\
+18 & $\mathrm{C}_1$ & 3.4418 & 3.8408 & 60 & $\mathrm{C}_2$ & 14.1036 & 14.1738\\
+30 & $\mathrm{C}_1$ & 3.9062 & 4.3269 & 15 & $\mathrm{C}_3$ & 13.6146 & 14.0683\\
+ & & & & 35 & $\mathrm{C}_3$ & 9.6746 & 9.8031\\
+ & & & & 105 & $\mathrm{C}_3$ & 25.3659 & 25.4206\\\bottomrule
+\end{tabular}
+\end{table}
+
+\sect{Twice a prime}{Twice a prime}\label{sec:twop}
+The integers $n=2p$ lie in $\mathrm{C}_1$ with $\rho=1/p$, yet their
+tie stays bounded as $p\to\infty$. This was the starting point of the
+GCD Atlas development~\cite{atlas}. A computation found a single tie
+for each of the $305$ twice primes below $4096$. The limiting equation
+as $p\to\infty$ has exactly one root $s^*$ in $(1/2,1)$, with
+\[
+ \frac{27737560827}{2^{35}}<s^*<\frac{27737560833}{2^{35}},\qquad
+ s^*=0.80726926767830669309\ldots
+\]
+(Lean: \code{PrimeAtlas.limiting\_crossing}). For every sufficiently
+large prime $p$ the tie of $A_a(2p)$ in $[1/2,1]$ is unique and lies in
+any prescribed interval $(s^*,b)$ with $b\le29/32$ (Lean:
+\code{PrimeAtlas.global\_lower}, \code{PrimeAtlas.unique\_on\_closed}),
+so it converges to $s^*$ from above. We find ties $0.89715$ at
+$n=22$, $0.91003$ at $26$, $0.87320$ at $202$ and $0.84802$ at $2026$.
+
+The heuristic of Section~\ref{sec:rate} predicts
+$\log(4(2p-1))/\log p\to1$, not $s^*$. So for $2p$ the leading-decay
+picture describes the far tail but not the tie, which depends on the
+whole spectrum of weights. For $2pq$ with $p$ fixed the heuristic is
+correct to leading order. The two families meet in $\mathrm{C}_1$ and
+behave differently.
+
+\sect{Small exponents}{Small exponents}\label{sec:small}
+As $a\to0^+$ every weight tends to one, so $\At\to1$ for every $n$.
+Expanding the logarithms of the three sums to second order gives
+\[
+ \log\At=\operatorname{Cov}\bigl(\log W_{ij},\log(v_iv_j)\bigr)\,a^2+O_n(a^3),
+\]
+with the covariance under the uniform distribution on $\pair$. We
+checked this to three figures at $a=0.01$ and $0.003$ for ten values
+of $n$. So near $a=0$ the sign of $\At-1$ is the sign of a covariance,
+and no finite grid of exponents can show that the score stays above
+one there. A positive covariance and a zero limit give a tie in
+$(0,\infty)$. For a prime $n=p$ put $m=p-1$, and let
+$L=\log(ij)$ and $G=\log\gcd(i,j)$ under the uniform distribution on
+ordered distinct pairs from $\{1,\dots,m\}$. Since $\log W_{ij}=2G-L$
+and $\log(v_iv_j)=-L-2\log p$, the covariance equals
+$\operatorname{Var}(L)-2\operatorname{Cov}(G,L)$.
+
+\status{The expansion and the identity for primes are elementary. Covariance positivity for general $n$ is open.}
+
+\sect{Numerical evidence}{Numerical evidence}
+Everything in this section is numerical. None of it is used in a proof.
+
+\term{Classification}
+In exact integer arithmetic, $\Pers(n)$ holds if and only if some
+doubling pair maximizes $v_iv_j$, for every $4\le n\le19\,999$. There were no
+mismatches among $19\,996$ integers. The counts are $11\,897$ persistent, and $4\,999$, $1\,666$ and $1\,434$
+in $\mathrm{C}_1$, $\mathrm{C}_2$ and $\mathrm{C}_3$. The maximizing unordered pair was
+unique throughout, as Lemma~\ref{lem:inc} predicts.
+
+\term{Limits}
+In 60-digit arithmetic, $A_{120}(n)$ agrees with the limit of
+Theorem~\ref{thm:main} to at least four digits for
+$n=4,5,8,9,16,20,21,25,27,33,49$. The slowest are $n=21$ ($18.99999982$)
+and $n=55$ ($52.99943$), where the runner-up gap is smallest. The
+zero-limit values $n=6,10,12,15,35,36$ give $A_{120}(n)<5\cdot10^{-9}$.
+
+\term{Sweep}
+For every $n$ with $4\le n\le1000$ we evaluated $\log A_a(n)$ in
+double precision, by grouping equal terms and summing with a
+log-sum-exp, at $600$ exponents spaced geometrically on $[0.02,60]$.
+All $598$ persistent integers stay above one on the whole grid, and
+each takes its smallest value at the left end $a=0.02$; the overall
+minimum is $1+6.6\cdot10^{-5}$, at $n=4$. Of the $399$ non-persistent
+integers, $394$ change sign exactly once on the grid and none changes
+sign twice. The other five, $n=91, 527, 637, 703, 989$, do not change
+sign below $a=60$. They are exactly the integers up to $1000$ whose
+heuristic tie scale $\log(n-2)/\log(2\ell/\ell_2)$ from
+Proposition~\ref{prop:rate} exceeds $60$ (it is $60.6$, $67.8$,
+$87.1$, $245.7$ and $102.2$); the next largest is $59.5$, at
+$n=943$, which does cross. A grid this coarse can miss a pair of
+nearby sign changes, so these counts support
+Conjectures~\ref{conj:nodip} and~\ref{conj:one} without proving
+anything.
+
+\sect{Open problems}{Open problems}
+\begin{conjecture}[No dip]\label{conj:nodip}
+If $\Pers(n)$ holds then $\At>1$ for all $a>0$.
+\end{conjecture}
+\begin{conjecture}[One tie]\label{conj:one}
+If $\Pers(n)$ fails then $\At=1$ for exactly one $a>0$.
+\end{conjecture}
+By Theorem~\ref{thm:two}, Conjecture~\ref{conj:nodip} concerns only
+$0<a<2$, and it holds for the seven persistent integers up to $13$.
+Lean also proves it for $n=21$, the smallest persistent integer with two
+distinct prime factors that is odd: $A_a(21)>1$ for every real $a>0$
+(\code{AX.all21}). For primes the case $a\to0^+$ is the inequality
+$\operatorname{Var}(L)>2\operatorname{Cov}(G,L)$ of
+Section~\ref{sec:small}. For $n=2pq$, Conjecture~\ref{conj:one} is the
+global uniqueness problem of GCD Atlas~I, solved there in large ranges.
+
+\appendix
+\sect{Guide to the Lean proofs}{Guide to the Lean proofs}
+The formalization uses Lean~4.37.0 and the score \code{nScore} of
+GCD Atlas~I, linked to \eqref{eq:score} by the exact shuffle identity
+\code{pIdentity}. Index $i$ of \code{Fin (n-1)} stands for the label
+$i+1$. The modules are in the folder \code{lean/} of the repository
+of GCD Atlas~I~\cite{gcd1}, beside those of the first paper, and
+\code{scripts/CheckAxiomsII.lean} prints the axioms of every declaration
+below. The predicate reads
+\begin{verbatim}
+def IsPersistent (n : N) : Prop :=
+  (2 | n /\ 4 | n /\ not 3 | n) \/
+  (not 2 | n /\ forall r, r.Prime -> r | n ->
+       not (n.minFac < r /\ r < 2*n.minFac))
+\end{verbatim}
+\begin{center}
+\small
+\begin{tabular}{lll}
+\toprule
+Declaration & Module & Content\\\midrule
+\code{axDichotomy} & Dichotomy & Theorem~\ref{thm:main}, limit as a single \code{if}\\
+\code{axPersistent} & Dichotomy & persistent limit and the bound $\ge3$\\
+\code{axDecay} & Dichotomy & zero limit\\
+\code{axZeroIff} & Dichotomy & limit zero $\iff$ not persistent\\
+\code{axSharp} & Dichotomy & limit $3\iff n\in\{4,5\}$\\
+\code{axLaterTie} & Later & Theorem~\ref{thm:later}\\
+\code{persistentTwo} & AYTwo & Theorem~\ref{thm:two}, $a\ge2$\\
+\code{Two.Audit.locked} & AYTwoCheck & the same, both branches spelled out\\
+\code{through13} & AYSmall & Theorem~\ref{thm:two}, $n\le13$\\
+\code{massTest}, \code{finiteMass} & AYTwoSums, AYTwoBase & inequality \eqref{eq:mass}\\
+\code{edgeLe}, \code{edgeEq}, \code{edgeCount} & Edge & Lemma~\ref{lem:edge}\\
+\code{jointLimit} & AXLimit & normalized limit on a finite set\\
+\code{AX.all21} & AXAll & $A_a(21)>1$ for all $a>0$\\
+\code{Board.nStudy03} & NBridge & $A_1(n)$ is the Study~03 ratio\\\bottomrule
+\end{tabular}
+\end{center}
+All listed targets depend only on \code{propext}, \code{Classical.choice}
+and \code{Quot.sound}. Replay records list source and module hashes.
+For the six limit targets the export has $89\,921\,860$ bytes
+(SHA-256 \texttt{aca362e9\ldots}) and $18\,497$ declarations. For the
+nine targets behind Theorem~\ref{thm:two} it has $155\,038\,694$ bytes
+(SHA-256 \texttt{1c734699\ldots}) and $20\,295$ declarations. In both
+cases con-ron and con-leche accepted every declaration, and nanoda\_bin
+accepted the export with exactly those axioms allowed. The small cases
+in \code{through13} were replayed separately by all three kernels ($19\,161$
+declarations). \code{AYTwoCheck} also confirms that six altered
+statements fail to typecheck against the proof: dropping persistence,
+lowering the threshold to $1$, excluding $a=2$, weakening to $\ge1$,
+and shifting $n$ or $a$. The last two rows of the table were checked by Lean's own kernel and were not part of these external replays. Kernel replay checks the proofs against the
+definitions. The reader should still check that \code{IsPersistent} and
+\code{nScore} express \eqref{eq:pers} and \eqref{eq:score}.
+
+\newpage
+\begingroup
+\small
+{\raggedright
+\begin{thebibliography}{9}
+\setlength{\itemsep}{4pt}
+\bibitem{abs} C. Aistleitner, I. Berkes and K. Seip (2015).
+\href{https://ems.press/journals/jems/articles/12412}{GCD sums from Poisson integrals and systems of dilated functions}.
+\emph{J. Eur. Math. Soc.} 17, 1517--1546.
+\bibitem{gal} I. S. G\'al (1949).
+A theorem concerning Diophantine approximations.
+\emph{Nieuw Arch. Wiskunde} 23, 13--38.
+\bibitem{gcd1} GCD Atlas (2026). GCD Atlas I: A crossing law for
+GCD-weighted triangle sums. Manuscript and Lean archive,
+\url{https://github.com/bigstanno/gcd-atlas-lean}.
+\bibitem{study03} GCD Atlas (2026). The exponent-one classification.
+Lean declarations \code{Study03.permutationCriterion} and
+\code{Study03.mean\_upper}, in the repository of~\cite{gcd1}.
+\bibitem{atlas} GCD Atlas (2026). The twice-prime limiting root.
+Lean declarations \code{PrimeAtlas.limiting\_crossing},
+\code{PrimeAtlas.global\_lower} and \code{PrimeAtlas.unique\_on\_closed}.
+Unpublished.
+\bibitem{hlt} T. Hilberdink, F. Luca and L. T\'oth (2020).
+\href{https://arxiv.org/abs/1805.10877}{On certain sums concerning the gcd's and lcm's of $k$ positive integers}.
+\emph{Int. J. Number Theory} 16, 77--90.
+\bibitem{smith} H. J. S. Smith (1875).
+\href{https://doi.org/10.1112/plms/s1-7.1.208}{On the value of a certain arithmetical determinant}.
+\emph{Proc. London Math. Soc.} s1-7, 208--213.
+\bibitem{toth} L. T\'oth (2010).
+\href{https://cs.uwaterloo.ca/journals/JIS/VOL13/Toth/toth10.pdf}{A survey of gcd-sum functions}.
+\emph{J. Integer Seq.} 13, Article 10.8.1.
+\end{thebibliography}
+}
+\endgroup
+\end{document}

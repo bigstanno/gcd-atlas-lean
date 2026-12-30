@@ -1,0 +1,44 @@
+{
+  "targets": [
+    "Pairing.Work.Growth.Dichotomy.Two.finiteMass",
+    "Pairing.Work.Growth.Dichotomy.Two.fullWeight",
+    "Pairing.Work.Growth.Dichotomy.Two.grouped",
+    "Pairing.Work.Growth.Dichotomy.Two.countSize",
+    "Pairing.Work.Growth.Dichotomy.Two.massTest",
+    "Pairing.Work.Growth.Dichotomy.Two.observed",
+    "Pairing.Work.Growth.Dichotomy.Two.incoming",
+    "Pairing.Work.Growth.Dichotomy.Two.persistentTwo",
+    "Pairing.Work.Growth.Dichotomy.Two.Audit.locked"
+  ],
+  "modules": {
+    "AYTailTwo.olean": "d38cd6900456cc34f58aad6f589ec7529f18a86b3faf42a9d319e126a44823fd",
+    "AYTwoBase.olean": "0a5cb74d67093f588745df9a7d24fc588f32bc7590f7e132401462ea90bb1389",
+    "AYTwoSums.olean": "bb08a5a956ef34220bcebf1ffcaaa9439748404ea2f670aa36fe85c24999fb79",
+    "AYTwo.olean": "a844aee9e9b1c0ed56ed9a21a986a13afc26e8e1531c660a32f8810832353b06",
+    "AYTwoCheck.olean": "9ff53cc4a5a400983ece770ce4de21378cd0ce062e23cabf023cbc08c8cd9ce2"
+  },
+  "sources": {
+    "AYTailTwo.lean": "a33cf248f9762095ad3c5b1650bb84d82c0d17c7ca0274a784fb86ea31575fae",
+    "AYTwoBase.lean": "6d7bf2e358fea61dba1de46b4957b7268769be738df757d5eb1b0bfca531deb8",
+    "AYTwoSums.lean": "0e914a2cd174f0fd632fa95086751d94032e611c5891aacac124ac22b87ee8e3",
+    "AYTwo.lean": "ab61455c6e3b9dadb3fd5b390255cc512aa3cb4602088b28f8febb838675d348",
+    "AYTwoCheck.lean": "456f58e9c9e6c1575411db1a96dd3561c92bb6c5821a3d582e0973d47067ea9c"
+  },
+  "bytes": 155038694,
+  "sha256": "1c734699a8686594388c5e2d1b75616a07af4f5146e4db75cd1faba78fc3ab84",
+  "con-ron": {
+    "output": "con-ron: accepted 20295 declarations (--verified)\n",
+    "exit": 0,
+    "seconds": 3.03
+  },
+  "con-leche": {
+    "output": "con-leche: accepted 20295 declarations (--verified)\n",
+    "exit": 0,
+    "seconds": 2.59
+  },
+  "nanoda_bin": {
+    "output": "",
+    "exit": 0,
+    "seconds": 12.92
+  }
+}
