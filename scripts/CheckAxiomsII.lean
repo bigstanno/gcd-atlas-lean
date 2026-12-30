@@ -36,6 +36,8 @@ open Pairing.Work.Growth
 #print axioms AX.all21
 -- Corollary 5 combines axLaterTie with Study 03 through this bridge
 #print axioms Pairing.Board.nStudy03
--- Study 03's classification at a = 1. This one also lists Lean.ofReduceBool,
--- because it rests on native_decide certificates (Early03, Range03).
+-- Study 03's classification at a = 1. It rests on two native_decide
+-- certificates, so Lean 4.37.0 also lists one axiom for each of them:
+-- Study03.early_cert._native.native_decide.ax_1_1 and
+-- Study03.midCert._native.native_decide.ax_1_1.
 #print axioms Study03.permutationCriterion

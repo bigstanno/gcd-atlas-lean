@@ -64,7 +64,7 @@ All names are in the namespace `Pairing.Work.Growth`. `Spec.lean` states the per
 lake env lean scripts/CheckAxiomsII.lean
 ```
 
-Every line lists only the three standard axioms, except the last one, `Study03.permutationCriterion`, which also lists `Lean.ofReduceBool` because of its `native_decide` certificates. The files `replay/ReplayLimits.json`, `replay/ReplayTwo.json` and `replay/ReplaySmall.json` record independent replays of these modules by three proof checkers.
+Every line lists only the three standard axioms, except the last one, `Study03.permutationCriterion`, which also lists one axiom for each of its two `native_decide` certificates, `Study03.early_cert` and `Study03.midCert`. The files `replay/ReplayLimits.json`, `replay/ReplayTwo.json` and `replay/ReplaySmall.json` record independent replays of these modules by three proof checkers.
 
 ## Build
 

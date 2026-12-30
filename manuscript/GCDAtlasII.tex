@@ -444,11 +444,15 @@ be $\ell$, and only $\{1,2,\ell\}$ qualifies. Hence $\sigma=1/(4\ell^2)$,
 $N_S=2$, $\lambda=1/(\ell\ell_2)$ and $N_E=n-1$, so $\rho=\ell_2/(2\ell)$ and
 $K=n-2$.
 
-In each case, after the leading term is factored out, each of the
-three normalized sums $S_n$, $E_n$, $L_n$ is $1+O_n(\theta^a)$, where
-$\theta<1$ is the largest of the three ratios of the next base to the
-leading base (take $\theta=0$ for an empty tail). The normalized $E_n$
-and $L_n$ tend to one, so their quotient has the same order of error.
+In each case, after the leading term is factored out, the three sums
+$S_n$, $E_n$, $L_n$ become $1+\delta_S$, $1+\delta_E$, $1+\delta_L$.
+Each $\delta$ is $O_n(\theta^a)$, where $\theta<1$ is the largest of
+the three ratios of the next base to the leading base (take $\theta=0$
+for an empty tail). The normalized $S_n$ is divided by the product of
+the other two, so the error factor is
+\[
+ \frac{1+\delta_S}{(1+\delta_E)(1+\delta_L)}=1+O_n(\theta^a).\qedhere
+\]
 \end{proof}
 
 The same count in the persistent classes gives $\sigma=\lambda/2$
@@ -690,8 +694,8 @@ definitions. The reader should still check that \code{IsPersistent} and
 \bibitem{abs} C. Aistleitner, I. Berkes and K. Seip (2015).
 \href{https://ems.press/journals/jems/articles/12412}{GCD sums from Poisson integrals and systems of dilated functions}.
 \emph{J. Eur. Math. Soc.} 17, 1517--1546.
-\bibitem{bs} A. Bondarenko and K. Seip (2017). \href{https://arxiv.org/abs/1507.05840}{Large greatest common divisor sums and extreme values of the Riemann zeta function}. \emph{Duke Math. J.} 166, no.~9. arXiv:1507.05840.
-\bibitem{bt} R. de la Bret\`eche and G. Tenenbaum (2019). \href{https://arxiv.org/abs/1804.01629}{Sommes de G\'al et applications}. \emph{Proc. London Math. Soc.} 119. arXiv:1804.01629.
+\bibitem{bs} A. Bondarenko and K. Seip (2017). \href{https://arxiv.org/abs/1507.05840}{Large greatest common divisor sums and extreme values of the Riemann zeta function}. \emph{Duke Math. J.} 166, no.~9, 1685--1701.
+\bibitem{bt} R. de la Bret\`eche and G. Tenenbaum (2019). \href{https://arxiv.org/abs/1804.01629}{Sommes de G\'al et applications}. \emph{Proc. London Math. Soc.} 119, no.~1, 104--134.
 \bibitem{gal} I. S. G\'al (1949).
 A theorem concerning Diophantine approximations.
 \emph{Nieuw Arch. Wiskunde} 23, 13--38.
