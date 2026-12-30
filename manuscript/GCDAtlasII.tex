@@ -59,9 +59,11 @@ exponent-one classification of the GCD Atlas archive, this gives a tie
 above $a=1$ for every zero-limit $n$ except twice the primes $p\ge11$.
 We also find the exact exponential rate of decay in each of the three
 zero-limit families, which recovers the leading term
-$\log(8pq)/\log p$ of GCD Atlas~I. The theorems are checked in Lean~4
+$\log(8pq)/\log p$ of GCD Atlas~I. The four numbered theorems are checked in Lean~4
 with the three standard axioms and replayed by three independent
-kernels. The numerical runs reported here are evidence only.
+kernels. The corollary at exponent one also trusts compiled
+\code{native\_decide} certificates, and the decay rate is a paper
+proof. The numerical runs reported here are evidence only.
 
 \sect{The statistic}{The statistic}
 We use the notation of GCD Atlas~I~\cite{gcd1}. For $n\ge3$ write
@@ -77,7 +79,8 @@ and, with every sum over $\pair$,
  \At=\frac{M\,S_n(a)}{E_n(a)\,L_n(a)} .
 \end{equation}
 The quotient $E_nL_n/M$ is the mean of the triangle sum when the
-opposite edge weights are permuted uniformly, so $\At=1$ is a tie
+weights $v_i$ at $n$ are permuted by a uniformly random permutation of
+the vertex labels $1,\dots,n-1$, so $\At=1$ is a tie
 between the observed triangle weight and its permutation mean.
 
 \term{The triangle weight}
@@ -130,7 +133,7 @@ $\mathrm{C}_2$ & $12\mid n$ & $12,24,36,60$\\
 $\mathrm{C}_3$ & $n$ odd, some prime $r\mid n$ with $\ell<r<2\ell$ & $15,35,105,143$\\\bottomrule
 \end{tabular}
 \end{center}
-For odd $n$ every composite divisor exceeds $\ell^2\ge3\ell$, so in
+For odd $n$ every composite divisor is at least $\ell^2\ge3\ell$, so in
 \eqref{eq:pers} ``prime $r$'' may be replaced by ``divisor $r$''. Every
 odd prime and odd prime power satisfies $\Pers$, as does every power of
 two from $4$ on. The smallest odd integer with two distinct prime
@@ -167,7 +170,7 @@ fact $\At>1$ for every real $a>0$.
 \end{theorem}
 \proofs{persistentTwo (contract restated independently as Two.Audit.locked), through13.}
 
-So every tie of a persistent integer lies in $(0,2)$.
+So every positive tie of a persistent integer lies in $(0,2)$.
 
 \begin{theorem}[A later tie]\label{thm:later}
 Let $n\ge4$ with $\Pers(n)$ false. If $a_0>0$ and $A_{a_0}(n)>1$, then
@@ -243,7 +246,7 @@ $4\mid n$, $3\nmid n$ & $4$ & $n/4$ & yes\\
 $12\mid n$ & $3$ & $n/3$ & no\\
 $n\equiv2\pmod4$, least odd prime factor $p$ & $p$ & $n/p$ & no\\
 $n$ odd, no prime factor in $(\ell,2\ell)$ & $2\ell$ & $2n/\ell$ & yes\\
-$n$ odd, least prime factor $\ell_2\in(\ell,2\ell)$ & $\ell_2$ & $n/\ell_2$ & no\\\bottomrule
+$n$ odd, second distinct prime factor $\ell_2\in(\ell,2\ell)$ & $\ell_2$ & $n/\ell_2$ & no\\\bottomrule
 \end{tabular}
 \end{center}
 \end{lemma}
@@ -260,8 +263,9 @@ $k<2$; neither exists. So $c^{(2)}=r_2$, attained only at $n/r_2$. This
 gives $r_2=4$, $3$ or $p$ in the first three rows.
 
 If $n$ is odd, $k=2$ is coprime to $\ell$ and gives $2\ell$ at
-$2n/\ell$. The least divisor of $n$ above $\ell$ is either $\ell^2>2\ell$
-or the second prime $\ell_2$, and $\ell_2\ne2\ell$. If $\ell_2>2\ell$ (or
+$2n/\ell$. If $n$ is prime, no divisor of $n$ exceeds $\ell$.
+Otherwise the least divisor of $n$ above $\ell$ is either $\ell^2>2\ell$
+or the second distinct prime factor $\ell_2$, and $\ell_2\ne2\ell$. If $\ell_2>2\ell$ (or
 $n$ is a prime power), $c^{(2)}=2\ell$. The equation $kr=2\ell$ with $r$ an
 odd divisor of $n$ forces $r=\ell$, $k=2$, so the label is unique. If
 $\ell_2<2\ell$ then $c^{(2)}=\ell_2$, and $kr=\ell_2$ forces $r=\ell_2$,
@@ -288,8 +292,8 @@ $\lambda=1/(\ell c^{(2)})$. A pair not containing $i_1$ has
 $c_ic_j\ge(c^{(2)})^2>\ell c^{(2)}$, so $\lambda$ is attained exactly by
 the two orders of $\{i_1,i_2\}$ and $L_n(a)\lambda^{-a}\to2$.
 
-Every term of $S_n$ is at most $\lambda/2$, with equality only for a
-pair that maximizes $v_iv_j$ and doubles. If $\Pers(n)$ holds then
+Every base $W_{ij}v_iv_j$ of a term of $S_n$ is at most $\lambda/2$,
+with equality only for a pair that maximizes $v_iv_j$ and doubles. If $\Pers(n)$ holds then
 $\{i_1,i_2\}$ doubles by Lemma~\ref{lem:inc}, so
 $S_n(a)(\lambda/2)^{-a}\to2$ and
 \[
@@ -391,7 +395,9 @@ For persistent $14\le n<128$, \eqref{eq:mass} is checked exactly
 (\code{finiteMass}). The largest ratio of the two sides is $0.8054$, at
 $n=17$. For the seven persistent integers below $14$ the sufficient
 condition \eqref{eq:mass} fails, and Lean proves $\At>1$ for all $a>0$
-directly (\code{Direct4.score4}, \dots, \code{Direct13.score13}, joined in
+directly (\code{Direct4.score4}, \code{Direct5.score5},
+\code{Seven.scoreSeven}, \code{Direct8.score8}, \code{Direct9.score9},
+\code{Direct11.score11} and \code{Direct13.score13}, joined in
 \code{through13}). This proves Theorem~\ref{thm:two}.
 
 \sect{Proof of the later tie}{Proof of the later tie}
@@ -425,7 +431,7 @@ $K=n-1$.
 
 \emph{$\mathrm{C}_1$.} Let $p$ be the least odd prime factor. A
 divisor $z\ge3$ of $n$ below $2p$ is an odd prime in $[p,2p)$, because
-$4\nmid n$ and composite odd divisors exceed $p^2$. If $h<2p$ then
+$4\nmid n$ and composite odd divisors are at least $p^2$. If $h<2p$ then
 $z\mid h<2z$ forces $h=z$, a prime, with only two divisors. So
 $h\ge2p$. At $h=2p$ all four $3$-subsets of $\{1,2,p,2p\}$ have gcd $1$
 and lcm $2p$, and their largest elements $p,2p$ divide $n$. Hence
@@ -438,8 +444,11 @@ be $\ell$, and only $\{1,2,\ell\}$ qualifies. Hence $\sigma=1/(4\ell^2)$,
 $N_S=2$, $\lambda=1/(\ell\ell_2)$ and $N_E=n-1$, so $\rho=\ell_2/(2\ell)$ and
 $K=n-2$.
 
-In each case the relative error is a finite sum of powers of ratios
-below one, which gives $O_n(\theta^a)$.
+In each case, after the leading term is factored out, each of the
+three normalized sums $S_n$, $E_n$, $L_n$ is $1+O_n(\theta^a)$, where
+$\theta<1$ is the largest of the three ratios of the next base to the
+leading base (take $\theta=0$ for an empty tail). The normalized $E_n$
+and $L_n$ tend to one, so their quotient has the same order of error.
 \end{proof}
 
 The same count in the persistent classes gives $\sigma=\lambda/2$
@@ -476,8 +485,9 @@ not be $O(1/n)$.
 
 \begin{remark}[A third prime]\label{rem:third}
 Let $n=7\cdot11\cdot13\cdot q$ with $q>21$ prime, and
-$b=\log n/\log(14/11)$. Then for all large $q$, $\At<1$ whenever
-$|a-b|\le1/n$. So no tie satisfies $v=b+O(1/n)$ on this family.
+$b=\log n/\log(14/11)$. For each fixed $C_0>0$ there is $q_0(C_0)$
+such that $\At<1$ whenever $q\ge q_0(C_0)$ and $|a-b|\le C_0/n$. So no
+tie satisfies $v=b+O(1/n)$ on this family.
 \end{remark}
 \begin{proof}
 Here $\ell=7$ and $\ell_2=11$. In the reduced triangle form, $h<21$
@@ -494,9 +504,12 @@ $E_n$, and both orders of $(n/7,n/11)$ and $(n/7,n/13)$ in $L_n$. Then
 \[
  \At\le(n-2)\Bigl(\frac{11}{14}\Bigr)^a\frac{1+C(4/9)^a}{1+(11/13)^a}.
 \]
-For $|a-b|\le1/n$ the first two factors give $1+O(1/n)$ and
-$(4/9)^a=o(1/n)$, while $(11/13)^a\asymp n^{-\gamma}$ with
-$\gamma=\log(13/11)/\log(14/11)\approx0.6927<1$.
+For $|a-b|\le C_0/n$ the first two factors give
+$(1-2/n)\exp\bigl((a-b)\log(11/14)\bigr)=1+O_{C_0}(1/n)$ and
+$(4/9)^a=o(1/n)$, while $(11/13)^a=n^{-\gamma}\bigl(1+O_{C_0}(1/n)\bigr)$
+with $\gamma=\log(13/11)/\log(14/11)\approx0.6927<1$. Since
+$n^{-\gamma}$ is much larger than $1/n$, the bound is below one for
+large $q$.
 \end{proof}
 
 \begin{table}[h]
@@ -517,18 +530,20 @@ $n$ & family & tie & $\log K/\log(1/\rho)$ & $n$ & family & tie & $\log K/\log(1
 \end{table}
 
 \sect{Twice a prime}{Twice a prime}\label{sec:twop}
-The integers $n=2p$ lie in $\mathrm{C}_1$ with $\rho=1/p$, yet their
+For odd primes $p$ the integers $n=2p$ lie in $\mathrm{C}_1$ with $\rho=1/p$, yet their
 tie stays bounded as $p\to\infty$. This was the starting point of the
 GCD Atlas development~\cite{atlas}. A computation found a single tie
-for each of the $305$ twice primes below $4096$. The limiting equation
+for each of the $305$ integers $2p$ with $p$ prime and $11\le p<2048$. The limiting equation
 as $p\to\infty$ has exactly one root $s^*$ in $(1/2,1)$, with
 \[
  \frac{27737560827}{2^{35}}<s^*<\frac{27737560833}{2^{35}},\qquad
- s^*=0.80726926767830669309\ldots
+ s^*\approx0.80726926767830669309
 \]
-(Lean: \code{PrimeAtlas.limiting\_crossing}). For every sufficiently
-large prime $p$ the tie of $A_a(2p)$ in $[1/2,1]$ is unique and lies in
-any prescribed interval $(s^*,b)$ with $b\le29/32$ (Lean:
+(the rational bracket is certified in Lean as
+\code{PrimeAtlas.limiting\_crossing}; the decimal is numerical). For
+each fixed $b$ with $s^*<b\le29/32$ there is $N(b)$ such that for every
+prime $p\ge N(b)$ the tie of $A_a(2p)$ in $[1/2,1]$ is unique and lies
+in $(s^*,b)$ (Lean:
 \code{PrimeAtlas.global\_lower}, \code{PrimeAtlas.unique\_on\_closed}),
 so it converges to $s^*$ from above. We find ties $0.89715$ at
 $n=22$, $0.91003$ at $26$, $0.87320$ at $202$ and $0.84802$ at $2026$.
@@ -548,8 +563,10 @@ Expanding the logarithms of the three sums to second order gives
 \]
 with the covariance under the uniform distribution on $\pair$. We
 checked this to three figures at $a=0.01$ and $0.003$ for ten values
-of $n$. So near $a=0$ the sign of $\At-1$ is the sign of a covariance,
-and no finite grid of exponents can show that the score stays above
+of $n$. So near $a=0$ the sign of $\At-1$ is the sign of the covariance when
+the covariance is nonzero; if it vanishes, the quadratic term alone
+decides nothing.
+No finite grid of exponents can show that the score stays above
 one there. A positive covariance and a zero limit give a tie in
 $(0,\infty)$. For a prime $n=p$ put $m=p-1$, and let
 $L=\log(ij)$ and $G=\log\gcd(i,j)$ under the uniform distribution on
@@ -658,7 +675,9 @@ in \code{through13} were replayed separately by all three kernels ($19\,161$
 declarations). \code{AYTwoCheck} also confirms that six altered
 statements fail to typecheck against the proof: dropping persistence,
 lowering the threshold to $1$, excluding $a=2$, weakening to $\ge1$,
-and shifting $n$ or $a$. The last two rows of the table were checked by Lean's own kernel and were not part of these external replays. Kernel replay checks the proofs against the
+and shifting $n$ or $a$. These are checks that the exact signature is
+the one proved; a rejected statement is not thereby false, and in
+particular the version with $a>2$ follows from the theorem. The last two rows of the table were checked by Lean's own kernel and were not part of these external replays. Kernel replay checks the proofs against the
 definitions. The reader should still check that \code{IsPersistent} and
 \code{nScore} express \eqref{eq:pers} and \eqref{eq:score}.
 
