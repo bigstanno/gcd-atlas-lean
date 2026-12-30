@@ -1,6 +1,10 @@
 name = "gcdAtlas"
 version = "0.1.0"
 defaultTargets = ["GCDAtlas"]
+# These files do not use Lean's module system. Without this setting Lake repeats
+# a warning about every Mathlib import along every import path, which fills the
+# disk (gigabytes of log) and stalls the build.
+allowNonModules = true
 
 [[require]]
 name = "mathlib"
