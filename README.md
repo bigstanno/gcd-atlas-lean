@@ -69,4 +69,5 @@ This is a referee copy dated 29 December 2026, awaiting human expert review. AI 
 
 ## License
 
-The code in this repository (the Lean sources, the scripts and the build files) is released under the [Apache License 2.0](LICENSE). The license does not cover the paper: no license is granted for the files in `manuscript/`.
+- **Code** (the Lean sources, the scripts and the build files): [Apache License 2.0](LICENSE).
+- **Paper** (the files in `manuscript/`): [Creative Commons Attribution 4.0 International (CC BY 4.0)](manuscript/LICENSE).
